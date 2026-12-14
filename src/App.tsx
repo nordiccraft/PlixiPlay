@@ -29,6 +29,7 @@ export function App() {
     mode: 'rent',
     modelId: 'pro',
     enclosureColor: 'coral',
+    mountType: 'wall',
     quantity: 1,
     gamePack: 16,
     plixiCare: true,

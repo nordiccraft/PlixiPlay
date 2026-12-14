@@ -41,6 +41,8 @@ export const TRANSLATIONS: Record<
       exVat: string;
       selectBtn: string;
       mountsTitle: string;
+      mountIncludedBadge: string;
+      mountExtraBadge: string;
       mounts: { title: string; desc: string }[];
       specsNote: string;
       colorsTitle: string;
@@ -89,6 +91,8 @@ export const TRANSLATIONS: Record<
       stepModel: string;
       quantityLabel: string;
       colorLabel: string;
+      mountLabel: string;
+      mountStandardTag: string;
       stepGames: string;
       stepCare: string;
       careIncludedTitle: string;
@@ -106,6 +110,7 @@ export const TRANSLATIONS: Record<
       summaryTitle: string;
       summaryModel: string;
       summaryColor: string;
+      summaryMount: string;
       summaryGames: string;
       summaryCare: string;
       summaryInsights: string;
@@ -235,6 +240,8 @@ export const TRANSLATIONS: Record<
       exVat: 'eks. mva',
       selectBtn: 'Velg i kalkulator',
       mountsTitle: 'Fleksible festeløsninger — passer alle 3 størrelser',
+      mountIncludedBadge: 'Standard · inkludert',
+      mountExtraBadge: 'Pristillegg · på forespørsel',
       mounts: [
         {
           title: 'Veggfeste',
@@ -343,6 +350,8 @@ export const TRANSLATIONS: Record<
       stepModel: '1. Velg skjermstørrelse og antall',
       quantityLabel: 'Antall skjermer',
       colorLabel: 'Farge på hus & brakett',
+      mountLabel: 'Monteringsmåte',
+      mountStandardTag: 'Inkludert',
       stepGames: '2. Velg spillpakke',
       stepCare: '3. Drift & trygghet (PlixiCare)',
       careIncludedTitle: 'PlixiCare er inkludert i leieprisen',
@@ -363,6 +372,7 @@ export const TRANSLATIONS: Record<
       summaryTitle: 'Estimert oppsett',
       summaryModel: 'Maskinvare',
       summaryColor: 'Husfarge',
+      summaryMount: 'Montering',
       summaryGames: 'Spillpakke',
       summaryCare: 'Drift (PlixiCare)',
       summaryInsights: 'Innsikt (PlixiInsights)',
@@ -430,7 +440,7 @@ export const TRANSLATIONS: Record<
         },
         {
           q: 'Hva slags strøm og montering trengs?',
-          a: 'Skjermene bruker vanlig stikkontakt (230V), og alle 3 størrelser kan leveres med alle 5 monteringsmåter: veggfeste, bordfeste, rygg mot rygg, gulvboltet søylefeste (1 eller 2 skjermer) eller frittstående gulvstativ.',
+          a: 'Skjermene bruker vanlig stikkontakt (230V), og alle 3 størrelser kan brukes med alle 5 monteringsmåter. Veggfeste eller bordfeste er inkludert som standard, mens rygg mot rygg, gulvboltet søylefeste (1 eller 2 skjermer) og frittstående gulvstativ leveres mot pristillegg som avtales ved forespørsel.',
         },
         {
           q: 'Gir dere rabatt ved kjøp eller leie av flere skjermer?',
@@ -543,6 +553,8 @@ export const TRANSLATIONS: Record<
       exVat: 'ex. VAT',
       selectBtn: 'Select in calculator',
       mountsTitle: 'Flexible mounting options — available for all 3 sizes',
+      mountIncludedBadge: 'Standard · included',
+      mountExtraBadge: 'Add-on · on request',
       mounts: [
         {
           title: 'Wall Mount',
@@ -651,6 +663,8 @@ export const TRANSLATIONS: Record<
       stepModel: '1. Select screen size & quantity',
       quantityLabel: 'Number of screens',
       colorLabel: 'Enclosure & bracket color',
+      mountLabel: 'Mounting option',
+      mountStandardTag: 'Included',
       stepGames: '2. Choose game pack',
       stepCare: '3. Operations & warranty (PlixiCare)',
       careIncludedTitle: 'PlixiCare is included in your monthly plan',
@@ -671,6 +685,7 @@ export const TRANSLATIONS: Record<
       summaryTitle: 'Estimated configuration',
       summaryModel: 'Hardware',
       summaryColor: 'Enclosure color',
+      summaryMount: 'Mounting',
       summaryGames: 'Game pack',
       summaryCare: 'Operations (PlixiCare)',
       summaryInsights: 'Analytics (PlixiInsights)',
@@ -738,7 +753,7 @@ export const TRANSLATIONS: Record<
         },
         {
           q: 'How are the screens mounted and powered?',
-          a: 'Each unit plugs into a standard power outlet, and all 3 screen sizes are available with all 5 mounting options: wall mount, table mount, back-to-back, floor-bolted post/multi-mount (1 or 2 screens), or freestanding floor stand.',
+          a: 'Each unit plugs into a standard power outlet, and all 3 screen sizes support all 5 mounting options. Wall mount or table mount is included as standard, while back-to-back, floor-bolted post/multi-mount (1 or 2 screens), and freestanding floor stands are available at an additional fee quoted upon request.',
         },
         {
           q: 'Do you offer discounts for multiple screens?',

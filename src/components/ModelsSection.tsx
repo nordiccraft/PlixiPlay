@@ -145,19 +145,33 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
             </span>
           </div>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {t.mounts.map((mount) => (
-              <div
-                key={mount.title}
-                className="rounded-2xl bg-warm/60 p-4 ring-1 ring-plum/10"
-              >
-                <div className="font-display text-base font-bold text-plum">
-                  {mount.title}
+            {t.mounts.map((mount, idx) => {
+              const isStandard = idx < 2;
+              return (
+                <div
+                  key={mount.title}
+                  className="flex flex-col justify-between rounded-2xl bg-warm/60 p-4 ring-1 ring-plum/10"
+                >
+                  <div>
+                    <span
+                      className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
+                        isStandard
+                          ? 'bg-emerald-100 text-emerald-900'
+                          : 'bg-sunny/45 text-plum'
+                      }`}
+                    >
+                      {isStandard ? t.mountIncludedBadge : t.mountExtraBadge}
+                    </span>
+                    <div className="mt-2 font-display text-base font-bold text-plum">
+                      {mount.title}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-plum/75">
+                      {mount.desc}
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs leading-relaxed text-plum/75">
-                  {mount.desc}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* Enclosure & bracket color options */}

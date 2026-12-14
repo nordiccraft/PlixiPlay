@@ -1,5 +1,6 @@
 export type ModelId = 'plixiplay' | 'pro' | 'promax';
 export type EnclosureColorId = 'yellow' | 'coral' | 'blue' | 'white' | 'plum' | 'custom';
+export type MountTypeId = 'wall' | 'table' | 'back-to-back' | 'post' | 'floor-stand';
 export type GamePackSize = 8 | 16 | 24;
 export type BillingMode = 'rent' | 'buy';
 export type Lang = 'no' | 'en';
@@ -184,6 +185,21 @@ export const ENCLOSURE_COLORS: EnclosureColorOption[] = [
     hex: 'conic-gradient(from 0deg, #FFB703, #FF5A1F, #3B82F6, #10B981, #FFB703)',
     isCustom: true,
   },
+];
+
+export interface MountOption {
+  id: MountTypeId;
+  labelNo: string;
+  labelEn: string;
+  included: boolean;
+}
+
+export const MOUNT_OPTIONS: MountOption[] = [
+  { id: 'wall', labelNo: 'Veggfeste', labelEn: 'Wall Mount', included: true },
+  { id: 'table', labelNo: 'Bordfeste', labelEn: 'Table Mount', included: true },
+  { id: 'back-to-back', labelNo: 'Rygg mot rygg', labelEn: 'Back to Back', included: false },
+  { id: 'post', labelNo: 'Søylefeste', labelEn: 'Post Mount', included: false },
+  { id: 'floor-stand', labelNo: 'Gulvstativ', labelEn: 'Floor Stand', included: false },
 ];
 
 export const MENU_BRANDING_PRICE = {

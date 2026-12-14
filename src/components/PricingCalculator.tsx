@@ -11,6 +11,8 @@ import {
   Lang,
   MENU_BRANDING_PRICE,
   ModelId,
+  MOUNT_OPTIONS,
+  MountTypeId,
   PLIXI_INSIGHTS_MONTHLY,
   PLIXICARE_MONTHLY,
 } from '../data/pricing';
@@ -20,6 +22,7 @@ export interface CalculatorState {
   mode: BillingMode;
   modelId: ModelId;
   enclosureColor: EnclosureColorId;
+  mountType: MountTypeId;
   quantity: number;
   gamePack: GamePackSize;
   plixiCare: boolean;
@@ -46,6 +49,8 @@ export function PricingCalculator({
   const model = HARDWARE_MODELS.find((m) => m.id === state.modelId) ?? HARDWARE_MODELS[1];
   const colorOption =
     ENCLOSURE_COLORS.find((c) => c.id === state.enclosureColor) ?? ENCLOSURE_COLORS[1];
+  const mountOption =
+    MOUNT_OPTIONS.find((m) => m.id === state.mountType) ?? MOUNT_OPTIONS[0];
   const pack = GAME_PACKS.find((p) => p.count === state.gamePack) ?? GAME_PACKS[0];
 
   const hardwareUnitOneTime =
@@ -120,14 +125,16 @@ export function PricingCalculator({
     return t.none;
   })();
 
+  const hasCustomQuoteItem = state.brandedGamesCount > 0 || !mountOption.included;
+
   const oneTimeSummaryText = (() => {
-    if (totalOneTime > 0 && state.brandedGamesCount > 0) {
+    if (totalOneTime > 0 && hasCustomQuoteItem) {
       return `${formatCurrency(totalOneTime, lang)} + ${t.onRequest}`;
     }
     if (totalOneTime > 0) {
       return formatCurrency(totalOneTime, lang);
     }
-    if (state.brandedGamesCount > 0) {
+    if (hasCustomQuoteItem) {
       return t.onRequest;
     }
     return '';
@@ -137,6 +144,7 @@ export function PricingCalculator({
     const modeText = state.mode === 'rent' ? t.modeRent : t.modeBuy;
     const size = lang === 'no' ? model.sizeInches : model.sizeLabel;
     const colorLabel = lang === 'no' ? colorOption.labelNo : colorOption.labelEn;
+    const mountLabel = lang === 'no' ? mountOption.labelNo : mountOption.labelEn;
     const packLabel = lang === 'no' ? pack.labelNo : pack.labelEn;
     const careText =
       state.mode === 'rent'
@@ -163,6 +171,7 @@ export function PricingCalculator({
           ? ` (+${formatCurrency(customColorUnitOneTime, lang)}/${lang === 'no' ? 'skjerm' : 'unit'})`
           : ''
       }`,
+      `${t.summaryMount}: ${mountLabel}${mountOption.included ? '' : ` (${t.onRequest})`}`,
       `${t.summaryGames}: ${packLabel}`,
       `${t.summaryCare}: ${careText}`,
       `${t.summaryInsights}: ${insightsText}`,
@@ -356,6 +365,37 @@ export function PricingCalculator({
                   })}
                 </div>
               </div>
+
+              {/* Mounting Option Selector */}
+              <div className="mt-5 border-t border-plum/10 pt-4">
+                <div className="text-xs font-bold text-plum">{t.mountLabel}</div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {MOUNT_OPTIONS.map((m) => {
+                    const selected = state.mountType === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onChange({ ...state, mountType: m.id })}
+                        className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${
+                          selected
+                            ? 'border-plum bg-warm text-plum'
+                            : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                        }`}
+                      >
+                        <span>{lang === 'no' ? m.labelNo : m.labelEn}</span>
+                        <span
+                          className={
+                            m.included ? 'text-emerald-700' : 'text-coral'
+                          }
+                        >
+                          {m.included ? `· ${t.mountStandardTag}` : `+ ${t.onRequest}`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             {/* Step 2: Game Pack */}
@@ -434,6 +474,37 @@ export function PricingCalculator({
                             +{formatCurrency(customCost, lang)}
                           </span>
                         )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Mounting Option Selector */}
+              <div className="mt-5 border-t border-plum/10 pt-4">
+                <div className="text-xs font-bold text-plum">{t.mountLabel}</div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {MOUNT_OPTIONS.map((m) => {
+                    const selected = state.mountType === m.id;
+                    return (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onChange({ ...state, mountType: m.id })}
+                        className={`inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${
+                          selected
+                            ? 'border-plum bg-warm text-plum'
+                            : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                        }`}
+                      >
+                        <span>{lang === 'no' ? m.labelNo : m.labelEn}</span>
+                        <span
+                          className={
+                            m.included ? 'text-emerald-700' : 'text-coral'
+                          }
+                        >
+                          {m.included ? `· ${t.mountStandardTag}` : `+ ${t.onRequest}`}
+                        </span>
                       </button>
                     );
                   })}
@@ -639,6 +710,13 @@ export function PricingCalculator({
                     {lang === 'no' ? colorOption.labelNo : colorOption.labelEn}
                     {colorOption.isCustom &&
                       ` (+${formatCurrency(customColorUnitOneTime * state.quantity, lang)})`}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-plum/70">{t.summaryMount}</dt>
+                  <dd className="text-right font-bold text-plum">
+                    {lang === 'no' ? mountOption.labelNo : mountOption.labelEn}
+                    {!mountOption.included && ` (${t.onRequest})`}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">

@@ -1,4 +1,5 @@
 export type ModelId = 'plixiplay' | 'pro' | 'promax';
+export type EnclosureColorId = 'yellow' | 'coral' | 'blue' | 'white' | 'plum' | 'custom';
 export type GamePackSize = 8 | 16 | 24;
 export type BillingMode = 'rent' | 'buy';
 export type Lang = 'no' | 'en';
@@ -151,6 +152,39 @@ export const PLIXICARE_MONTHLY = {
   nok: 490,
   eur: 45,
 };
+
+export const PLIXI_INSIGHTS_MONTHLY = {
+  nok: 249,
+  eur: 22,
+};
+
+export const CUSTOM_COLOR_PRICE = {
+  nok: 2900,
+  eur: 250,
+};
+
+export interface EnclosureColorOption {
+  id: EnclosureColorId;
+  labelNo: string;
+  labelEn: string;
+  hex: string;
+  isCustom?: boolean;
+}
+
+export const ENCLOSURE_COLORS: EnclosureColorOption[] = [
+  { id: 'yellow', labelNo: 'Solgul', labelEn: 'Sunny Yellow', hex: '#FFB703' },
+  { id: 'coral', labelNo: 'Koralloransje', labelEn: 'Coral Orange', hex: '#FF5A1F' },
+  { id: 'blue', labelNo: 'Elektrisk blå', labelEn: 'Electric Blue', hex: '#2563EB' },
+  { id: 'white', labelNo: 'Ren hvit', labelEn: 'Crisp White', hex: '#F8FAFC' },
+  { id: 'plum', labelNo: 'Mørk plomme', labelEn: 'Deep Plum', hex: '#230B38' },
+  {
+    id: 'custom',
+    labelNo: 'Egen RAL-farge',
+    labelEn: 'Custom RAL color',
+    hex: 'conic-gradient(from 0deg, #FFB703, #FF5A1F, #3B82F6, #10B981, #FFB703)',
+    isCustom: true,
+  },
+];
 
 export const MENU_BRANDING_PRICE = {
   nok: 4900,

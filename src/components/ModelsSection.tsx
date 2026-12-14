@@ -1,5 +1,12 @@
 import { ArrowDownRight, ShieldCheck, Star } from 'lucide-react';
-import { formatCurrency, HARDWARE_MODELS, Lang, ModelId } from '../data/pricing';
+import {
+  CUSTOM_COLOR_PRICE,
+  ENCLOSURE_COLORS,
+  formatCurrency,
+  HARDWARE_MODELS,
+  Lang,
+  ModelId,
+} from '../data/pricing';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface ModelsSectionProps {
@@ -151,6 +158,40 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
                 </p>
               </div>
             ))}
+          </div>
+
+          {/* Enclosure & bracket color options */}
+          <div className="mt-8 border-t border-plum/10 pt-6">
+            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
+              <div>
+                <h4 className="font-display text-lg font-bold text-plum">
+                  {t.colorsTitle}
+                </h4>
+                <p className="mt-0.5 text-xs text-plum/75">{t.colorsNote}</p>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:mt-0">
+                {ENCLOSURE_COLORS.map((c) => (
+                  <div
+                    key={c.id}
+                    className="inline-flex items-center gap-2 rounded-full border border-plum/15 bg-canvas px-3 py-1.5 text-xs font-semibold text-plum"
+                  >
+                    <span
+                      className="h-4 w-4 shrink-0 rounded-full border border-plum/25"
+                      style={{ background: c.hex }}
+                    />
+                    <span>{lang === 'no' ? c.labelNo : c.labelEn}</span>
+                    {c.isCustom && (
+                      <span className="rounded-full bg-sunny/50 px-2 py-0.5 text-[10px] font-bold text-plum">
+                        +{formatCurrency(
+                          lang === 'no' ? CUSTOM_COLOR_PRICE.nok : CUSTOM_COLOR_PRICE.eur,
+                          lang
+                        )}
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>

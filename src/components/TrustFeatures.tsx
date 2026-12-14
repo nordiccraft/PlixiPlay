@@ -1,4 +1,4 @@
-import { Headphones, Lock, Sparkles, WifiOff } from 'lucide-react';
+import { BarChart3, Film, Headphones, Lock, Sparkles, WifiOff } from 'lucide-react';
 import { Lang } from '../data/pricing';
 import { TRANSLATIONS } from '../i18n/translations';
 
@@ -8,7 +8,7 @@ interface TrustFeaturesProps {
 
 export function TrustFeatures({ lang }: TrustFeaturesProps) {
   const t = TRANSLATIONS[lang].trust;
-  const icons = [Sparkles, Lock, WifiOff, Headphones];
+  const icons = [Sparkles, Lock, WifiOff, Headphones, Film, BarChart3];
 
   return (
     <section className="py-16 sm:py-20">
@@ -22,7 +22,7 @@ export function TrustFeatures({ lang }: TrustFeaturesProps) {
           </h2>
         </div>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {t.items.map((item, idx) => {
             const Icon = icons[idx] ?? Sparkles;
             return (

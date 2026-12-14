@@ -43,6 +43,8 @@ export const TRANSLATIONS: Record<
       mountsTitle: string;
       mounts: { title: string; desc: string }[];
       specsNote: string;
+      colorsTitle: string;
+      colorsNote: string;
     };
     games: {
       eyebrow: string;
@@ -86,12 +88,15 @@ export const TRANSLATIONS: Record<
       modeBuySub: string;
       stepModel: string;
       quantityLabel: string;
+      colorLabel: string;
       stepGames: string;
       stepCare: string;
       careIncludedTitle: string;
       careIncludedDesc: string;
       careBuyTitle: string;
       careBuyDesc: string;
+      insightsTitle: string;
+      insightsDesc: string;
       stepBranding: string;
       menuBrandingTitle: string;
       menuBrandingDesc: string;
@@ -100,8 +105,10 @@ export const TRANSLATIONS: Record<
       gamesCountUnit: string;
       summaryTitle: string;
       summaryModel: string;
+      summaryColor: string;
       summaryGames: string;
       summaryCare: string;
+      summaryInsights: string;
       summaryBranding: string;
       oneTimeLabel: string;
       monthlyLabel: string;
@@ -251,6 +258,9 @@ export const TRANSLATIONS: Record<
         },
       ],
       specsNote: 'Inkluderer 8 spill i grunnpakken · Kan oppgraderes til 16 eller 24 spill',
+      colorsTitle: 'Valgfri farge på hus & brakett',
+      colorsNote:
+        'Velg blant 5 standardfarger inkludert i prisen — eller egen bedrifts-/RAL-farge mot tillegg.',
     },
     games: {
       eyebrow: '24 egenutviklede spill',
@@ -311,10 +321,10 @@ export const TRANSLATIONS: Record<
           badge: 'Kundebrandet',
         },
       ],
-      tier1Title: 'Skjerm- & menybranding',
+      tier1Title: 'Skjermsparer, film & menybranding',
       tier1Price: '4 900 kr engangs',
       tier1Desc:
-        'Din logo, fargepalett og egen velkomst-/skjermsparer når ingen spiller. Perfekt for åpningstider eller kampanjer.',
+        'Din logo, fargepalett og egen film eller markedsmateriell som skjermsparer når spillene ikke er i bruk — perfekt for kampanjer, åpningstider eller velkomstinfo.',
       tier2Title: 'Branding per spill',
       tier2Price: 'Ta kontakt for pristilbud',
       tier2Desc:
@@ -332,6 +342,7 @@ export const TRANSLATIONS: Record<
       modeBuySub: 'Engangsinvestering · Valgfri PlixiCare driftsavtale',
       stepModel: '1. Velg skjermstørrelse og antall',
       quantityLabel: 'Antall skjermer',
+      colorLabel: 'Farge på hus & brakett',
       stepGames: '2. Velg spillpakke',
       stepCare: '3. Drift & trygghet (PlixiCare)',
       careIncludedTitle: 'PlixiCare er inkludert i leieprisen',
@@ -340,16 +351,21 @@ export const TRANSLATIONS: Record<
       careBuyTitle: 'Legg til PlixiCare driftsavtale',
       careBuyDesc:
         'Fjernovervåkning, automatiske oppdateringer, nye spill etter hvert som de lanseres, samt norsk support og byttegaranti.',
+      insightsTitle: 'Legg til PlixiInsights (rapport & auto-plassering)',
+      insightsDesc:
+        'Få oversikt over hvilke spill og skjermposisjoner som brukes mest, og la mindre spilte spill automatisk løftes til bedre plassering.',
       stepBranding: '4. Valgfri kundebranding',
       menuBrandingTitle: 'Skjerm- & menybranding (engangs)',
-      menuBrandingDesc: 'Egen logo, farger og tilpasset skjermsparer/velkomstbilde.',
+      menuBrandingDesc: 'Egen logo, farger og tilpasset skjermsparer med film eller markedsmateriell når ingen spiller.',
       gameBrandingTitle: 'Spill-branding (antall spill som brandes)',
       gameBrandingDesc: 'Tilpasses én gang og gjelder på tvers av alle dine skjermer.',
       gamesCountUnit: 'spill',
       summaryTitle: 'Estimert oppsett',
       summaryModel: 'Maskinvare',
+      summaryColor: 'Husfarge',
       summaryGames: 'Spillpakke',
       summaryCare: 'Drift (PlixiCare)',
+      summaryInsights: 'Innsikt (PlixiInsights)',
       summaryBranding: 'Branding',
       oneTimeLabel: 'Engangskostnad',
       monthlyLabel: 'Månedlig kostnad',
@@ -381,6 +397,14 @@ export const TRANSLATIONS: Record<
         {
           title: 'Norsk support & rask utskifting',
           desc: 'Du snakker direkte med oss i Norge — ikke en supportkø på andre siden av kloden.',
+        },
+        {
+          title: 'Film & markedsmateriell som skjermsparer',
+          desc: 'Når ingen spiller, kan skjermen automatisk vise reklamefilm, kampanjer eller velkomstinformasjon.',
+        },
+        {
+          title: 'PlixiInsights: Rapport & auto-plassering',
+          desc: 'Se hvilke spill og skjermposisjoner som brukes mest, og aktiver automatisk plassering så alle spill får god synlighet.',
         },
       ],
     },
@@ -542,6 +566,9 @@ export const TRANSLATIONS: Record<
         },
       ],
       specsNote: 'Includes 8 starter games · Upgradeable to 16 or all 24 games anytime',
+      colorsTitle: 'Enclosure & bracket colors',
+      colorsNote:
+        'Choose from 5 included standard colors — or powder-coated in your custom RAL brand color for an additional fee.',
     },
     games: {
       eyebrow: '24 in-house games',
@@ -602,10 +629,10 @@ export const TRANSLATIONS: Record<
           badge: 'Custom Branded',
         },
       ],
-      tier1Title: 'Screen & Menu Branding',
+      tier1Title: 'Screensaver, Video & Menu Branding',
       tier1Price: '€420 one-time',
       tier1Desc:
-        'Your logo, brand colors, and custom idle/screensaver banner when no one is playing.',
+        'Your logo, brand palette, and custom promotional video or marketing visuals as an idle screensaver when no one is playing.',
       tier2Title: 'Per-Game Branding',
       tier2Price: 'Contact us for pricing',
       tier2Desc:
@@ -623,6 +650,7 @@ export const TRANSLATIONS: Record<
       modeBuySub: 'One-time hardware · Optional PlixiCare plan',
       stepModel: '1. Select screen size & quantity',
       quantityLabel: 'Number of screens',
+      colorLabel: 'Enclosure & bracket color',
       stepGames: '2. Choose game pack',
       stepCare: '3. Operations & warranty (PlixiCare)',
       careIncludedTitle: 'PlixiCare is included in your monthly plan',
@@ -631,16 +659,21 @@ export const TRANSLATIONS: Record<
       careBuyTitle: 'Add PlixiCare operations plan',
       careBuyDesc:
         'Remote monitoring, automatic updates, access to new games as we release them, and extended swap warranty.',
+      insightsTitle: 'Add PlixiInsights (analytics & auto-placement)',
+      insightsDesc:
+        'Track which games and screen positions get played most, and automatically rotate less-played games into prime spots.',
       stepBranding: '4. Optional custom branding',
       menuBrandingTitle: 'Screen & menu branding (one-time)',
-      menuBrandingDesc: 'Custom logo, brand palette, and welcome screensaver.',
+      menuBrandingDesc: 'Custom logo, brand palette, and video or marketing screensaver when idle.',
       gameBrandingTitle: 'Per-game branding (number of branded games)',
       gameBrandingDesc: 'Configured once and deployed across all your screens.',
       gamesCountUnit: 'games',
       summaryTitle: 'Estimated configuration',
       summaryModel: 'Hardware',
+      summaryColor: 'Enclosure color',
       summaryGames: 'Game pack',
       summaryCare: 'Operations (PlixiCare)',
+      summaryInsights: 'Analytics (PlixiInsights)',
       summaryBranding: 'Branding',
       oneTimeLabel: 'One-time total',
       monthlyLabel: 'Monthly total',
@@ -672,6 +705,14 @@ export const TRANSLATIONS: Record<
         {
           title: 'Direct Nordic support & warranty',
           desc: 'Fast, personal support directly from our team without global call-center queues.',
+        },
+        {
+          title: 'Video & promo screensaver',
+          desc: 'When no one is playing, the screen doubles as digital signage showing your videos, campaigns, or welcome info.',
+        },
+        {
+          title: 'PlixiInsights: Analytics & auto-placement',
+          desc: 'See which games and tile positions perform best, and auto-rotate underplayed games into higher-visibility spots.',
         },
       ],
     },

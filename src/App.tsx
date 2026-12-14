@@ -28,9 +28,11 @@ export function App() {
   const [calcState, setCalcState] = useState<CalculatorState>({
     mode: 'rent',
     modelId: 'pro',
+    enclosureColor: 'coral',
     quantity: 1,
     gamePack: 16,
     plixiCare: true,
+    plixiInsights: false,
     menuBranding: false,
     brandedGamesCount: 0,
   });

@@ -1,6 +1,9 @@
 import { Check, Minus, Plus, Sparkles } from 'lucide-react';
 import {
   BillingMode,
+  CUSTOM_COLOR_PRICE,
+  ENCLOSURE_COLORS,
+  EnclosureColorId,
   formatCurrency,
   GAME_PACKS,
   GamePackSize,
@@ -8,6 +11,7 @@ import {
   Lang,
   MENU_BRANDING_PRICE,
   ModelId,
+  PLIXI_INSIGHTS_MONTHLY,
   PLIXICARE_MONTHLY,
 } from '../data/pricing';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -15,9 +19,11 @@ import { TRANSLATIONS } from '../i18n/translations';
 export interface CalculatorState {
   mode: BillingMode;
   modelId: ModelId;
+  enclosureColor: EnclosureColorId;
   quantity: number;
   gamePack: GamePackSize;
   plixiCare: boolean;
+  plixiInsights: boolean;
   menuBranding: boolean;
   brandedGamesCount: number;
 }
@@ -38,6 +44,8 @@ export function PricingCalculator({
   const t = TRANSLATIONS[lang].calculator;
 
   const model = HARDWARE_MODELS.find((m) => m.id === state.modelId) ?? HARDWARE_MODELS[1];
+  const colorOption =
+    ENCLOSURE_COLORS.find((c) => c.id === state.enclosureColor) ?? ENCLOSURE_COLORS[1];
   const pack = GAME_PACKS.find((p) => p.count === state.gamePack) ?? GAME_PACKS[0];
 
   const hardwareUnitOneTime =
@@ -73,6 +81,12 @@ export function PricingCalculator({
         : PLIXICARE_MONTHLY.eur
       : 0;
 
+  const insightsUnitMonthly = state.plixiInsights
+    ? lang === 'no'
+      ? PLIXI_INSIGHTS_MONTHLY.nok
+      : PLIXI_INSIGHTS_MONTHLY.eur
+    : 0;
+
   const menuBrandingCost = state.menuBranding
     ? lang === 'no'
       ? MENU_BRANDING_PRICE.nok
@@ -80,11 +94,18 @@ export function PricingCalculator({
     : 0;
 
   const totalBrandingOneTime = menuBrandingCost;
+  const customColorUnitOneTime = colorOption.isCustom
+    ? lang === 'no'
+      ? CUSTOM_COLOR_PRICE.nok
+      : CUSTOM_COLOR_PRICE.eur
+    : 0;
 
   const totalOneTime =
-    (hardwareUnitOneTime + packUnitOneTime) * state.quantity + totalBrandingOneTime;
+    (hardwareUnitOneTime + packUnitOneTime + customColorUnitOneTime) * state.quantity +
+    totalBrandingOneTime;
   const totalMonthly =
-    (hardwareUnitMonthly + packUnitMonthly + careUnitMonthly) * state.quantity;
+    (hardwareUnitMonthly + packUnitMonthly + careUnitMonthly + insightsUnitMonthly) *
+    state.quantity;
 
   const summaryBrandingText = (() => {
     if (state.menuBranding && state.brandedGamesCount > 0) {
@@ -115,6 +136,7 @@ export function PricingCalculator({
   const handleRequestQuote = () => {
     const modeText = state.mode === 'rent' ? t.modeRent : t.modeBuy;
     const size = lang === 'no' ? model.sizeInches : model.sizeLabel;
+    const colorLabel = lang === 'no' ? colorOption.labelNo : colorOption.labelEn;
     const packLabel = lang === 'no' ? pack.labelNo : pack.labelEn;
     const careText =
       state.mode === 'rent'
@@ -122,6 +144,10 @@ export function PricingCalculator({
         : state.plixiCare
           ? `${formatCurrency(PLIXICARE_MONTHLY[lang === 'no' ? 'nok' : 'eur'], lang)}/${lang === 'no' ? 'mnd' : 'mo'} (${state.quantity}x)`
           : t.none;
+
+    const insightsText = state.plixiInsights
+      ? `${formatCurrency(PLIXI_INSIGHTS_MONTHLY[lang === 'no' ? 'nok' : 'eur'], lang)}/${lang === 'no' ? 'mnd' : 'mo'} (${state.quantity}x)`
+      : t.none;
 
     const brandingParts: string[] = [];
     if (state.menuBranding) brandingParts.push(t.menuBrandingTitle);
@@ -132,8 +158,14 @@ export function PricingCalculator({
     const lines = [
       `${modeText}`,
       `${t.summaryModel}: ${state.quantity} × ${model.name} (${size})`,
+      `${t.summaryColor}: ${colorLabel}${
+        colorOption.isCustom
+          ? ` (+${formatCurrency(customColorUnitOneTime, lang)}/${lang === 'no' ? 'skjerm' : 'unit'})`
+          : ''
+      }`,
       `${t.summaryGames}: ${packLabel}`,
       `${t.summaryCare}: ${careText}`,
+      `${t.summaryInsights}: ${insightsText}`,
       `${t.summaryBranding}: ${brandingParts.length > 0 ? brandingParts.join(' + ') : t.none}`,
       ...(oneTimeSummaryText ? [`${t.oneTimeLabel}: ${oneTimeSummaryText}`] : []),
       ...(totalMonthly > 0 ? [`${t.monthlyLabel}: ${formatCurrency(totalMonthly, lang)}`] : []),
@@ -290,6 +322,40 @@ export function PricingCalculator({
                   );
                 })}
               </div>
+
+              {/* Enclosure / Bracket Color Selector */}
+              <div className="mt-5 border-t border-plum/10 pt-4">
+                <div className="text-xs font-bold text-plum">{t.colorLabel}</div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {ENCLOSURE_COLORS.map((c) => {
+                    const selected = state.enclosureColor === c.id;
+                    const customCost = lang === 'no' ? CUSTOM_COLOR_PRICE.nok : CUSTOM_COLOR_PRICE.eur;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => onChange({ ...state, enclosureColor: c.id })}
+                        className={`inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${
+                          selected
+                            ? 'border-plum bg-warm text-plum'
+                            : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 shrink-0 rounded-full border border-plum/25"
+                          style={{ background: c.hex }}
+                        />
+                        <span>{lang === 'no' ? c.labelNo : c.labelEn}</span>
+                        {c.isCustom && (
+                          <span className="text-coral">
+                            +{formatCurrency(customCost, lang)}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             {/* Step 2: Game Pack */}
@@ -338,6 +404,40 @@ export function PricingCalculator({
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Enclosure / Bracket Color Selector */}
+              <div className="mt-5 border-t border-plum/10 pt-4">
+                <div className="text-xs font-bold text-plum">{t.colorLabel}</div>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {ENCLOSURE_COLORS.map((c) => {
+                    const selected = state.enclosureColor === c.id;
+                    const customCost = lang === 'no' ? CUSTOM_COLOR_PRICE.nok : CUSTOM_COLOR_PRICE.eur;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => onChange({ ...state, enclosureColor: c.id })}
+                        className={`inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 text-xs font-bold transition ${
+                          selected
+                            ? 'border-plum bg-warm text-plum'
+                            : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                        }`}
+                      >
+                        <span
+                          className="h-3.5 w-3.5 shrink-0 rounded-full border border-plum/25"
+                          style={{ background: c.hex }}
+                        />
+                        <span>{lang === 'no' ? c.labelNo : c.labelEn}</span>
+                        {c.isCustom && (
+                          <span className="text-coral">
+                            +{formatCurrency(customCost, lang)}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
@@ -391,6 +491,35 @@ export function PricingCalculator({
                   </span>
                 </label>
               )}
+
+              <label className="mt-3 flex cursor-pointer items-start justify-between gap-4 rounded-2xl border-2 border-plum/15 bg-canvas p-4 transition hover:border-plum/40">
+                <div className="flex items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={state.plixiInsights}
+                    onChange={(e) =>
+                      onChange({ ...state, plixiInsights: e.target.checked })
+                    }
+                    className="mt-1 h-5 w-5 accent-plum"
+                  />
+                  <div>
+                    <div className="text-sm font-bold text-plum">
+                      {t.insightsTitle}
+                    </div>
+                    <p className="mt-1 text-xs leading-relaxed text-plum/70">
+                      {t.insightsDesc}
+                    </p>
+                  </div>
+                </div>
+                <span className="shrink-0 text-sm font-bold text-plum">
+                  +
+                  {formatCurrency(
+                    lang === 'no' ? PLIXI_INSIGHTS_MONTHLY.nok : PLIXI_INSIGHTS_MONTHLY.eur,
+                    lang
+                  )}
+                  /{lang === 'no' ? 'mnd' : 'mo'}
+                </span>
+              </label>
             </div>
 
             {/* Step 4: Custom Branding */}
@@ -505,6 +634,14 @@ export function PricingCalculator({
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">
+                  <dt className="text-plum/70">{t.summaryColor}</dt>
+                  <dd className="text-right font-bold text-plum">
+                    {lang === 'no' ? colorOption.labelNo : colorOption.labelEn}
+                    {colorOption.isCustom &&
+                      ` (+${formatCurrency(customColorUnitOneTime * state.quantity, lang)})`}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
                   <dt className="text-plum/70">{t.summaryGames}</dt>
                   <dd className="text-right font-bold text-plum">
                     {lang === 'no' ? pack.labelNo : pack.labelEn}
@@ -523,6 +660,19 @@ export function PricingCalculator({
                             lang
                           )}/${lang === 'no' ? 'mnd' : 'mo'}`
                         : t.none}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-plum/70">{t.summaryInsights}</dt>
+                  <dd className="text-right font-bold text-plum">
+                    {state.plixiInsights
+                      ? `${formatCurrency(
+                          (lang === 'no'
+                            ? PLIXI_INSIGHTS_MONTHLY.nok
+                            : PLIXI_INSIGHTS_MONTHLY.eur) * state.quantity,
+                          lang
+                        )}/${lang === 'no' ? 'mnd' : 'mo'}`
+                      : t.none}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4">

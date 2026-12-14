@@ -8,7 +8,7 @@ interface ContactSectionProps {
   prefilledSummary: string;
 }
 
-const CONTACT_EMAIL = 'hei@plixiplay.com';
+const CONTACT_EMAIL = 'hello@plixiplay.com';
 
 // Optional: Add your Formspree or Web3Forms endpoint here to submit directly without opening email client:
 // const FORM_ENDPOINT = 'https://formspree.io/f/your-form-id';

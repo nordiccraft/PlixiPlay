@@ -58,8 +58,8 @@ export function Footer({ lang, onChangeLang }: FooterProps) {
             {t.footer.contactTitle}
           </h4>
           <p className="mt-3 text-sm text-white/80">
-            <a href="mailto:hei@plixiplay.com" className="hover:text-sunny">
-              hei@plixiplay.com
+            <a href="mailto:hello@plixiplay.com" className="hover:text-sunny">
+              hello@plixiplay.com
             </a>
           </p>
           <p className="mt-1 text-sm text-white/60">plixiplay.com</p>

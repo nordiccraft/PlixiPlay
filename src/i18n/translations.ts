@@ -234,7 +234,7 @@ export const TRANSLATIONS: Record<
       perMonth: '/mnd',
       exVat: 'eks. mva',
       selectBtn: 'Velg i kalkulator',
-      mountsTitle: 'Fleksible festeløsninger',
+      mountsTitle: 'Fleksible festeløsninger — passer alle 3 størrelser',
       mounts: [
         {
           title: 'Veggfeste',
@@ -257,7 +257,7 @@ export const TRANSLATIONS: Record<
           desc: 'Robust, flyttbart gulvstativ med stødig fot — ingen boring i vegg eller gulv nødvendig.',
         },
       ],
-      specsNote: 'Inkluderer 8 spill i grunnpakken · Kan oppgraderes til 16 eller 24 spill',
+      specsNote: 'Alle 3 størrelser fås med alle 5 festemåter · 8, 16 eller 24 spill',
       colorsTitle: 'Valgfri farge på hus & brakett',
       colorsNote:
         'Velg blant 5 standardfarger inkludert i prisen — eller egen bedrifts-/RAL-farge mot tillegg.',
@@ -430,7 +430,7 @@ export const TRANSLATIONS: Record<
         },
         {
           q: 'Hva slags strøm og montering trengs?',
-          a: 'Skjermene bruker vanlig stikkontakt (230V) og har standard VESA-feste på baksiden. Vi kan levere med veggfeste, bordstativ eller frittstående gulvstativ.',
+          a: 'Skjermene bruker vanlig stikkontakt (230V), og alle 3 størrelser kan leveres med alle 5 monteringsmåter: veggfeste, bordfeste, rygg mot rygg, gulvboltet søylefeste (1 eller 2 skjermer) eller frittstående gulvstativ.',
         },
         {
           q: 'Gir dere rabatt ved kjøp eller leie av flere skjermer?',
@@ -542,7 +542,7 @@ export const TRANSLATIONS: Record<
       perMonth: '/mo',
       exVat: 'ex. VAT',
       selectBtn: 'Select in calculator',
-      mountsTitle: 'Flexible mounting options',
+      mountsTitle: 'Flexible mounting options — available for all 3 sizes',
       mounts: [
         {
           title: 'Wall Mount',
@@ -565,7 +565,7 @@ export const TRANSLATIONS: Record<
           desc: 'Sturdy, movable floor stand with a weighted steel base — no drilling into walls or floors required.',
         },
       ],
-      specsNote: 'Includes 8 starter games · Upgradeable to 16 or all 24 games anytime',
+      specsNote: 'All 3 sizes support all 5 mounting options · 8, 16, or 24 games',
       colorsTitle: 'Enclosure & bracket colors',
       colorsNote:
         'Choose from 5 included standard colors — or powder-coated in your custom RAL brand color for an additional fee.',
@@ -738,7 +738,7 @@ export const TRANSLATIONS: Record<
         },
         {
           q: 'How are the screens mounted and powered?',
-          a: 'Each unit plugs into a standard power outlet and features a VESA mount on the back. Choose wall mount, angled counter stand, or freestanding floor kiosk.',
+          a: 'Each unit plugs into a standard power outlet, and all 3 screen sizes are available with all 5 mounting options: wall mount, table mount, back-to-back, floor-bolted post/multi-mount (1 or 2 screens), or freestanding floor stand.',
         },
         {
           q: 'Do you offer discounts for multiple screens?',

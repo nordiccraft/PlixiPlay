@@ -4,7 +4,6 @@ import {
   formatCurrency,
   GAME_PACKS,
   GamePackSize,
-  getBrandedGamesPrice,
   HARDWARE_MODELS,
   Lang,
   MENU_BRANDING_PRICE,
@@ -80,13 +79,38 @@ export function PricingCalculator({
       : MENU_BRANDING_PRICE.eur
     : 0;
 
-  const gameBranding = getBrandedGamesPrice(state.brandedGamesCount, lang);
-  const totalBrandingOneTime = menuBrandingCost + gameBranding.total;
+  const totalBrandingOneTime = menuBrandingCost;
 
   const totalOneTime =
     (hardwareUnitOneTime + packUnitOneTime) * state.quantity + totalBrandingOneTime;
   const totalMonthly =
     (hardwareUnitMonthly + packUnitMonthly + careUnitMonthly) * state.quantity;
+
+  const summaryBrandingText = (() => {
+    if (state.menuBranding && state.brandedGamesCount > 0) {
+      return `${formatCurrency(menuBrandingCost, lang)} + ${state.brandedGamesCount} ${t.gamesCountUnit} (${t.onRequest})`;
+    }
+    if (state.menuBranding) {
+      return formatCurrency(menuBrandingCost, lang);
+    }
+    if (state.brandedGamesCount > 0) {
+      return `${state.brandedGamesCount} ${t.gamesCountUnit} (${t.onRequest})`;
+    }
+    return t.none;
+  })();
+
+  const oneTimeSummaryText = (() => {
+    if (totalOneTime > 0 && state.brandedGamesCount > 0) {
+      return `${formatCurrency(totalOneTime, lang)} + ${t.onRequest}`;
+    }
+    if (totalOneTime > 0) {
+      return formatCurrency(totalOneTime, lang);
+    }
+    if (state.brandedGamesCount > 0) {
+      return t.onRequest;
+    }
+    return '';
+  })();
 
   const handleRequestQuote = () => {
     const modeText = state.mode === 'rent' ? t.modeRent : t.modeBuy;
@@ -102,7 +126,7 @@ export function PricingCalculator({
     const brandingParts: string[] = [];
     if (state.menuBranding) brandingParts.push(t.menuBrandingTitle);
     if (state.brandedGamesCount > 0) {
-      brandingParts.push(`${state.brandedGamesCount} ${t.gamesCountUnit}`);
+      brandingParts.push(`${state.brandedGamesCount} ${t.gamesCountUnit} (${t.onRequest})`);
     }
 
     const lines = [
@@ -111,8 +135,8 @@ export function PricingCalculator({
       `${t.summaryGames}: ${packLabel}`,
       `${t.summaryCare}: ${careText}`,
       `${t.summaryBranding}: ${brandingParts.length > 0 ? brandingParts.join(' + ') : t.none}`,
-      `${t.oneTimeLabel}: ${formatCurrency(totalOneTime, lang)}`,
-      `${t.monthlyLabel}: ${formatCurrency(totalMonthly, lang)}`,
+      ...(oneTimeSummaryText ? [`${t.oneTimeLabel}: ${oneTimeSummaryText}`] : []),
+      ...(totalMonthly > 0 ? [`${t.monthlyLabel}: ${formatCurrency(totalMonthly, lang)}`] : []),
     ];
     onSubmitConfig(lines.join('\n'));
   };
@@ -454,8 +478,7 @@ export function PricingCalculator({
                   </div>
                   {state.brandedGamesCount > 0 && (
                     <span className="font-bold text-coral">
-                      {gameBranding.tierLabel}: +
-                      {formatCurrency(gameBranding.total, lang)}
+                      {t.brandedGamesQuoteNote}
                     </span>
                   )}
                 </div>
@@ -505,9 +528,7 @@ export function PricingCalculator({
                 <div className="flex justify-between gap-4">
                   <dt className="text-plum/70">{t.summaryBranding}</dt>
                   <dd className="text-right font-bold text-plum">
-                    {totalBrandingOneTime > 0
-                      ? formatCurrency(totalBrandingOneTime, lang)
-                      : t.none}
+                    {summaryBrandingText}
                   </dd>
                 </div>
               </dl>
@@ -534,13 +555,13 @@ export function PricingCalculator({
                   </div>
                 )}
 
-                {totalOneTime > 0 && (
-                  <div className="flex items-baseline justify-between rounded-2xl bg-canvas p-4 ring-1 ring-plum/10">
+                {oneTimeSummaryText && (
+                  <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-canvas p-4 ring-1 ring-plum/10">
                     <div className="text-xs font-bold text-plum/70 uppercase">
                       {t.oneTimeLabel}
                     </div>
-                    <div className="font-display text-2xl font-bold text-plum">
-                      {formatCurrency(totalOneTime, lang)}
+                    <div className="text-right font-display text-xl font-bold text-plum sm:text-2xl">
+                      {oneTimeSummaryText}
                     </div>
                   </div>
                 )}

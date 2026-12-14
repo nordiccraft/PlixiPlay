@@ -111,6 +111,8 @@ export const TRANSLATIONS: Record<
       ctaSend: string;
       included: string;
       none: string;
+      onRequest: string;
+      brandedGamesQuoteNote: string;
     };
     trust: {
       eyebrow: string;
@@ -229,15 +231,23 @@ export const TRANSLATIONS: Record<
       mounts: [
         {
           title: 'Veggfeste',
-          desc: 'Plassbesparende og trygt montert i barnehøyde på vegg eller søyle.',
+          desc: 'Mest populære valg. Monteres på vegg i sitte- eller ståhøyde for barn, gjerne over bord eller benk.',
         },
         {
-          title: 'Bord- & skrankefeste',
-          desc: 'Vinklet bordstativ for venterom, lekeområde eller resepsjon.',
+          title: 'Bordfeste',
+          desc: 'Monteres rett på bord eller skranke der det ikke finnes vegg. Tar svært liten plass.',
+        },
+        {
+          title: 'Rygg mot rygg',
+          desc: 'To touchskjermer montert rygg mot rygg på bord eller benk for dobbelt så mye lek fra begge sider.',
+        },
+        {
+          title: 'Søylefeste (1 eller 2 skjermer)',
+          desc: 'Én eller to rene touchskjermer montert på gulvfestet søyle midt i rommet — helt uten løse håndkontrollere.',
         },
         {
           title: 'Frittstående gulvstativ',
-          desc: 'Robust gulvsøyle som enkelt kan flyttes dit behovet er størst.',
+          desc: 'Robust, flyttbart gulvstativ med stødig fot — ingen boring i vegg eller gulv nødvendig.',
         },
       ],
       specsNote: 'Inkluderer 8 spill i grunnpakken · Kan oppgraderes til 16 eller 24 spill',
@@ -306,9 +316,9 @@ export const TRANSLATIONS: Record<
       tier1Desc:
         'Din logo, fargepalett og egen velkomst-/skjermsparer når ingen spiller. Perfekt for åpningstider eller kampanjer.',
       tier2Title: 'Branding per spill',
-      tier2Price: 'Fra 1 590 kr / spill',
+      tier2Price: 'Ta kontakt for pristilbud',
       tier2Desc:
-        'Vi integrerer logo, farger eller maskot direkte inne i selve spillene — med gode pakkerabatter ved 5, 10 eller alle 24 spill.',
+        'Vi integrerer logo, farger eller maskot direkte inne i selve spillene — skreddersydd pris gis på forespørsel basert på antall spill og omfang.',
       cta: 'Beregn branding i kalkulator',
     },
     calculator: {
@@ -349,6 +359,8 @@ export const TRANSLATIONS: Record<
       ctaSend: 'Send dette oppsettet for tilbud',
       included: 'Inkludert',
       none: 'Ikke valgt',
+      onRequest: 'Pris på forespørsel',
+      brandedGamesQuoteNote: 'Pris for spill-branding gis på forespørsel',
     },
     trust: {
       eyebrow: 'Laget for daglig B2B-bruk',
@@ -378,7 +390,7 @@ export const TRANSLATIONS: Record<
       items: [
         {
           q: 'Må skjermene være koblet til internett hele tiden?',
-          a: 'Nei. Alle spillene lagres lokalt på skjermen og fungerer 100 % offline. Internett (Wi-Fi eller kabel) trengs bare hvis du vil motta fjernoppdateringer og nye spill automatisk.',
+          a: 'Nei. Alle spillene lagres lokalt på skjermen og fungerer 100 % offline. Vi anbefaler likevel å ha skjermene koblet til nett (Wi-Fi eller kabel), slik at dere automatisk mottar fjernoppdateringer, nye spill og enklere fjernsupport.',
         },
         {
           q: 'Hva er forskjellen på Kjøp og PlixiPlay as a Service (Leie)?',
@@ -510,15 +522,23 @@ export const TRANSLATIONS: Record<
       mounts: [
         {
           title: 'Wall Mount',
-          desc: 'Flush, tamper-proof installation at kid-friendly height.',
+          desc: 'Most popular option. Mounted at kid-friendly sitting or standing height, or directly above a counter.',
         },
         {
-          title: 'Counter & Table Stand',
-          desc: 'Angled desktop stand for reception counters or play tables.',
+          title: 'Table Mount',
+          desc: 'Mounted straight onto a tabletop or counter when wall space is limited. Minimal footprint.',
         },
         {
-          title: 'Freestanding Floor Kiosk',
-          desc: 'Heavy-duty pedestal stand you can position anywhere in the room.',
+          title: 'Back to Back',
+          desc: 'Two touchscreens mounted back-to-back on a table or counter for twice the fun from both sides.',
+        },
+        {
+          title: 'Post Mount / Multi-Mount',
+          desc: 'One or two pure touchscreens on a floor-bolted post in the middle of the room — zero loose hand controllers.',
+        },
+        {
+          title: 'Freestanding Floor Stand',
+          desc: 'Sturdy, movable floor stand with a weighted steel base — no drilling into walls or floors required.',
         },
       ],
       specsNote: 'Includes 8 starter games · Upgradeable to 16 or all 24 games anytime',
@@ -587,9 +607,9 @@ export const TRANSLATIONS: Record<
       tier1Desc:
         'Your logo, brand colors, and custom idle/screensaver banner when no one is playing.',
       tier2Title: 'Per-Game Branding',
-      tier2Price: 'From €140 / game',
+      tier2Price: 'Contact us for pricing',
       tier2Desc:
-        'We embed your logo, palette, or mascot inside the games themselves — with volume tiers at 5, 10, or all 24 games.',
+        'We integrate your logo, brand colors, or mascot directly inside the games — custom pricing is quoted upon request based on scope and number of games.',
       cta: 'Configure branding below',
     },
     calculator: {
@@ -630,6 +650,8 @@ export const TRANSLATIONS: Record<
       ctaSend: 'Request quote with this setup',
       included: 'Included',
       none: 'None',
+      onRequest: 'Custom quote',
+      brandedGamesQuoteNote: 'Per-game branding is quoted upon request',
     },
     trust: {
       eyebrow: 'Commercial reliability',
@@ -659,7 +681,7 @@ export const TRANSLATIONS: Record<
       items: [
         {
           q: 'Do the screens need constant internet access?',
-          a: 'No. Every game runs locally on the device and works 100% offline. Wi-Fi or Ethernet is only needed when you want remote updates and new game drops.',
+          a: 'No. Every game runs locally on the device and works 100% offline. However, we recommend keeping the screens connected to the internet (Wi-Fi or Ethernet) so you automatically receive remote updates, new game drops, and seamless remote support.',
         },
         {
           q: 'What is the difference between Purchase and PlixiPlay as a Service?',

@@ -157,46 +157,6 @@ export const MENU_BRANDING_PRICE = {
   eur: 420,
 };
 
-export function getBrandedGamesPrice(count: number, lang: Lang): {
-  total: number;
-  perGame: number;
-  tierLabel: string;
-} {
-  if (count <= 0) {
-    return { total: 0, perGame: 0, tierLabel: '' };
-  }
-  if (count >= 24) {
-    const total = lang === 'no' ? 29900 : 2590;
-    return {
-      total,
-      perGame: Math.round(total / 24),
-      tierLabel: lang === 'no' ? 'Full pakke (alle 24 spill)' : 'Full suite (all 24 games)',
-    };
-  }
-  if (count >= 10) {
-    const perGame = lang === 'no' ? 1590 : 140;
-    return {
-      total: count * perGame,
-      perGame,
-      tierLabel: lang === 'no' ? 'Volumrabatt 10–23 spill' : 'Volume tier 10–23 games',
-    };
-  }
-  if (count >= 5) {
-    const perGame = lang === 'no' ? 1990 : 175;
-    return {
-      total: count * perGame,
-      perGame,
-      tierLabel: lang === 'no' ? 'Pakkepris 5–9 spill' : 'Bundle tier 5–9 games',
-    };
-  }
-  const perGame = lang === 'no' ? 2490 : 220;
-  return {
-    total: count * perGame,
-    perGame,
-    tierLabel: lang === 'no' ? 'Standard stykkpris' : 'Standard per-game rate',
-  };
-}
-
 export function formatCurrency(amount: number, lang: Lang): string {
   if (lang === 'no') {
     return `${amount.toLocaleString('nb-NO')} kr`;

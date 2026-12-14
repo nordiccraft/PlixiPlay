@@ -137,7 +137,7 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
               {t.specsNote}
             </span>
           </div>
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
+          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {t.mounts.map((mount) => (
               <div
                 key={mount.title}

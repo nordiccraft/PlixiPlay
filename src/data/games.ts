@@ -1,0 +1,148 @@
+export type GameCategory = 'all' | 'puzzle' | 'creative' | 'action' | 'learning';
+
+export interface GameItem {
+  id: string;
+  category: Exclude<GameCategory, 'all'>;
+  emoji: string;
+  ageRange: string;
+  gradient: string;
+  titleNo: string;
+  titleEn: string;
+  descNo: string;
+  descEn: string;
+}
+
+export const GAMES_CATALOG: GameItem[] = [
+  {
+    id: 'memory-safari',
+    category: 'puzzle',
+    emoji: '🦁',
+    ageRange: '3–8',
+    gradient: 'from-amber-400 to-orange-500',
+    titleNo: 'Dyresafari Memo',
+    titleEn: 'Animal Safari Memo',
+    descNo: 'Finn matchende dyrepar og tren hukommelsen med muntre lyder.',
+    descEn: 'Match friendly safari animals and build memory skills.',
+  },
+  {
+    id: 'doodle-studio',
+    category: 'creative',
+    emoji: '🎨',
+    ageRange: '2–10',
+    gradient: 'from-pink-400 to-rose-500',
+    titleNo: 'Farge & Tegnestudio',
+    titleEn: 'Color & Doodle Studio',
+    descNo: 'Fri tegning, stempler og magiske pensler som aldri søler.',
+    descEn: 'Freehand drawing, stickers, and magic brushes with zero mess.',
+  },
+  {
+    id: 'bubble-pop',
+    category: 'action',
+    emoji: '🫧',
+    ageRange: '2–7',
+    gradient: 'from-sky-400 to-blue-600',
+    titleNo: 'Boble-sprett',
+    titleEn: 'Bubble Pop Party',
+    descNo: 'Sprekk fargerike såpebobler i stadig raskere tempo.',
+    descEn: 'Pop colorful floating bubbles before they drift away.',
+  },
+  {
+    id: 'abc-rocket',
+    category: 'learning',
+    emoji: '🚀',
+    ageRange: '4–9',
+    gradient: 'from-violet-500 to-indigo-600',
+    titleNo: 'Bokstavraketten',
+    titleEn: 'ABC Space Rocket',
+    descNo: 'Bygg ord og lær bokstaver på en leken reise gjennom rommet.',
+    descEn: 'Build words and explore letters on a playful space mission.',
+  },
+  {
+    id: 'wood-puzzle',
+    category: 'puzzle',
+    emoji: '🧩',
+    ageRange: '3–8',
+    gradient: 'from-emerald-400 to-teal-600',
+    titleNo: 'Form & Pusle',
+    titleEn: 'Shape & Puzzle Lab',
+    descNo: 'Dra brikkene på plass for å vekke morsomme figurer til live.',
+    descEn: 'Drag shapes into place to bring charming characters to life.',
+  },
+  {
+    id: 'rhythm-band',
+    category: 'creative',
+    emoji: '🥁',
+    ageRange: '2–9',
+    gradient: 'from-yellow-400 to-amber-500',
+    titleNo: 'Mini-orkester',
+    titleEn: 'Mini Rhythm Band',
+    descNo: 'Trommer, xylofon og piano tilpasset nysgjerrige barnefingre.',
+    descEn: 'Tap drums, xylophone, and keys at a gentle waiting-room volume.',
+  },
+  {
+    id: 'number-pond',
+    category: 'learning',
+    emoji: '🐸',
+    ageRange: '4–9',
+    gradient: 'from-lime-400 to-green-600',
+    titleNo: 'Telle-dammen',
+    titleEn: 'Counting Pond',
+    descNo: 'Hjelp frosken over vannliljene ved å telle og legge sammen.',
+    descEn: 'Help the frog hop across lily pads by counting and adding.',
+  },
+  {
+    id: 'air-hockey',
+    category: 'action',
+    emoji: '🏒',
+    ageRange: '5–12',
+    gradient: 'from-orange-500 to-red-500',
+    titleNo: 'Turbo Airhockey',
+    titleEn: 'Turbo Air Hockey',
+    descNo: 'Spill alene mot maskinen eller to sammen på samme skjerm.',
+    descEn: 'Play solo against the screen or challenge a friend head-to-head.',
+  },
+  {
+    id: 'spot-diff',
+    category: 'puzzle',
+    emoji: '🔍',
+    ageRange: '4–10',
+    gradient: 'from-cyan-400 to-sky-600',
+    titleNo: 'Finn 5 feil',
+    titleEn: 'Spot the Difference',
+    descNo: 'Oppdag skjulte detaljer i fargerike og koselige illustrasjoner.',
+    descEn: 'Find hidden details across cozy, illustrated scenes.',
+  },
+  {
+    id: 'pixel-mosaic',
+    category: 'creative',
+    emoji: '✨',
+    ageRange: '4–11',
+    gradient: 'from-fuchsia-400 to-purple-600',
+    titleNo: 'Pikselmosaikk',
+    titleEn: 'Pixel Mosaic',
+    descNo: 'Lag kule mønstre og figurer rute for rute på touchskjermen.',
+    descEn: 'Create vibrant pixel art tile by tile on the touchscreen.',
+  },
+  {
+    id: 'fruit-catch',
+    category: 'action',
+    emoji: '🍓',
+    ageRange: '3–9',
+    gradient: 'from-rose-400 to-orange-500',
+    titleNo: 'Fruktfanger',
+    titleEn: 'Berry Catcher',
+    descNo: 'Fang fallende bær i kurven og unngå de rampete kråkene.',
+    descEn: 'Catch falling berries in your basket while dodging cheeky crows.',
+  },
+  {
+    id: 'clock-island',
+    category: 'learning',
+    emoji: '🕰️',
+    ageRange: '5–10',
+    gradient: 'from-indigo-400 to-blue-600',
+    titleNo: 'Klokkeøya',
+    titleEn: 'Time Island',
+    descNo: 'Lær analog og digital klokke med lekne oppgaver.',
+    descEn: 'Master analog and digital clocks through playful mini-tasks.',
+  },
+];

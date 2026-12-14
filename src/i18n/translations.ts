@@ -1,0 +1,713 @@
+import { Lang } from '../data/pricing';
+
+export const TRANSLATIONS: Record<
+  Lang,
+  {
+    metaTitle: string;
+    nav: {
+      models: string;
+      games: string;
+      branding: string;
+      pricing: string;
+      faq: string;
+      cta: string;
+    };
+    hero: {
+      eyebrow: string;
+      titleLead: string;
+      titleHighlight: string;
+      subtitle: string;
+      primaryCta: string;
+      secondaryCta: string;
+      trustChips: string[];
+      mockupHeader: string;
+      mockupTapHint: string;
+      mockupPlaying: string;
+      mockupBack: string;
+    };
+    industries: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      items: { title: string; desc: string; icon: string }[];
+    };
+    models: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      buyLabel: string;
+      rentLabel: string;
+      perMonth: string;
+      exVat: string;
+      selectBtn: string;
+      mountsTitle: string;
+      mounts: { title: string; desc: string }[];
+      specsNote: string;
+    };
+    games: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      note: string;
+      categories: { id: 'all' | 'puzzle' | 'creative' | 'action' | 'learning'; label: string }[];
+      agePrefix: string;
+      safetyPills: string[];
+    };
+    branding: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      presetLabel: string;
+      presets: {
+        id: string;
+        name: string;
+        brandTitle: string;
+        idleText: string;
+        gameBanner: string;
+        accent: string;
+        bg: string;
+        badge: string;
+      }[];
+      tier1Title: string;
+      tier1Price: string;
+      tier1Desc: string;
+      tier2Title: string;
+      tier2Price: string;
+      tier2Desc: string;
+      cta: string;
+    };
+    calculator: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      modeRent: string;
+      modeRentSub: string;
+      modeBuy: string;
+      modeBuySub: string;
+      stepModel: string;
+      quantityLabel: string;
+      stepGames: string;
+      stepCare: string;
+      careIncludedTitle: string;
+      careIncludedDesc: string;
+      careBuyTitle: string;
+      careBuyDesc: string;
+      stepBranding: string;
+      menuBrandingTitle: string;
+      menuBrandingDesc: string;
+      gameBrandingTitle: string;
+      gameBrandingDesc: string;
+      gamesCountUnit: string;
+      summaryTitle: string;
+      summaryModel: string;
+      summaryGames: string;
+      summaryCare: string;
+      summaryBranding: string;
+      oneTimeLabel: string;
+      monthlyLabel: string;
+      bindingNote: string;
+      exVatNote: string;
+      negotiationNote: string;
+      ctaSend: string;
+      included: string;
+      none: string;
+    };
+    trust: {
+      eyebrow: string;
+      title: string;
+      items: { title: string; desc: string }[];
+    };
+    faq: {
+      eyebrow: string;
+      title: string;
+      items: { q: string; a: string }[];
+    };
+    contact: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      companyLabel: string;
+      nameLabel: string;
+      emailLabel: string;
+      phoneLabel: string;
+      summaryLabel: string;
+      messageLabel: string;
+      messagePlaceholder: string;
+      submitBtn: string;
+      mailtoFallback: string;
+      directEmailLabel: string;
+      successTitle: string;
+      successDesc: string;
+      sendAnother: string;
+    };
+    footer: {
+      tagline: string;
+      rights: string;
+      linksTitle: string;
+      contactTitle: string;
+    };
+  }
+> = {
+  no: {
+    metaTitle: 'PlixiPlay — Interaktive barneskjermer for bedrifter',
+    nav: {
+      models: 'Modeller',
+      games: 'Spill',
+      branding: 'Branding',
+      pricing: 'Priskalkulator',
+      faq: 'FAQ',
+      cta: 'Be om tilbud',
+    },
+    hero: {
+      eyebrow: 'Nordisk B2B-løsning for barnevennlige miljøer',
+      titleLead: 'Roligere venterom.',
+      titleHighlight: 'Gladere barn.',
+      subtitle:
+        'Robuste, Android-baserte touchskjermer i tre størrelser med inntil 24 egenutviklede, reklamefrie spill — og mulighet for full kundebranding.',
+      primaryCta: 'Beregn pris & pakke',
+      secondaryCta: 'Utforsk spillene',
+      trustChips: [
+        '24 egenutviklede spill',
+        '100 % reklamefri',
+        'Fungerer offline',
+        'Norsk support & drift',
+      ],
+      mockupHeader: 'Trykk på et spill for å teste',
+      mockupTapHint: 'Interaktiv forhåndsvisning',
+      mockupPlaying: 'Spiller nå',
+      mockupBack: 'Tilbake til meny',
+    },
+    industries: {
+      eyebrow: 'Hvor passer PlixiPlay?',
+      title: 'Bygget for steder der familier venter',
+      subtitle:
+        'Når barna trives, får foreldrene ro til å handle, spise ferdig eller gjennomføre timen uten stress.',
+      items: [
+        {
+          icon: '🦷',
+          title: 'Tannlege & helseklinikk',
+          desc: 'Demper uro før timen og er enkel å desinfisere mellom pasienter.',
+        },
+        {
+          icon: '🍽️',
+          title: 'Restaurant & kafé',
+          desc: 'Gir familier en hyggeligere matopplevelse uten løse leker på gulvet.',
+        },
+        {
+          icon: '🚗',
+          title: 'Bilforhandler & verksted',
+          desc: 'Lar foreldre snakke med selger i fred mens barna leker trygt.',
+        },
+        {
+          icon: '🏨',
+          title: 'Hotell, ferge & reise',
+          desc: 'Tåler høy trafikk i lobby, lekerom og ombord på ferger.',
+        },
+        {
+          icon: '🛍️',
+          title: 'Kjøpesenter & butikk',
+          desc: 'Skaper et naturlig samlingspunkt som øker oppholdstiden i butikken.',
+        },
+        {
+          icon: '✂️',
+          title: 'Frisør & servicekontor',
+          desc: 'Kompakt nok for små lokaler og alltid klar uten vedlikehold.',
+        },
+      ],
+    },
+    models: {
+      eyebrow: 'Maskinvare i tre størrelser',
+      title: 'Velg skjermen som passer lokalet ditt',
+      subtitle:
+        'Alle modeller leveres i kommersiell Android-utførelse med herdet glass, låst kiosk-modus og valgfritt feste. Alle priser eks. mva.',
+      buyLabel: 'Kjøp fra',
+      rentLabel: 'Leie (36 mnd) fra',
+      perMonth: '/mnd',
+      exVat: 'eks. mva',
+      selectBtn: 'Velg i kalkulator',
+      mountsTitle: 'Fleksible festeløsninger',
+      mounts: [
+        {
+          title: 'Veggfeste',
+          desc: 'Plassbesparende og trygt montert i barnehøyde på vegg eller søyle.',
+        },
+        {
+          title: 'Bord- & skrankefeste',
+          desc: 'Vinklet bordstativ for venterom, lekeområde eller resepsjon.',
+        },
+        {
+          title: 'Frittstående gulvstativ',
+          desc: 'Robust gulvsøyle som enkelt kan flyttes dit behovet er størst.',
+        },
+      ],
+      specsNote: 'Inkluderer 8 spill i grunnpakken · Kan oppgraderes til 16 eller 24 spill',
+    },
+    games: {
+      eyebrow: '24 egenutviklede spill',
+      title: 'Leken moro uten reklame eller nettkrav',
+      subtitle:
+        'Fordi vi utvikler alle spillene selv, får du en trygg, rask og sammenhengende opplevelse som oppdateres fortløpende.',
+      note: 'Under ser du et utvalg av våre 24 tilgjengelige spill. Eget spillbibliotek utvides kontinuerlig.',
+      categories: [
+        { id: 'all', label: 'Alle kategorier' },
+        { id: 'puzzle', label: 'Hjernetrim' },
+        { id: 'creative', label: 'Kreativ lek' },
+        { id: 'action', label: 'Fart & reaksjon' },
+        { id: 'learning', label: 'Læring' },
+      ],
+      agePrefix: 'Alder',
+      safetyPills: [
+        'Null reklame',
+        'Ingen kjøp i app',
+        'Låst kiosk-modus',
+        'Kjører lokalt uten Wi-Fi',
+      ],
+    },
+    branding: {
+      eyebrow: 'Skreddersydd merkevare',
+      title: 'Gjør spillene til din egen markedsføring',
+      subtitle:
+        'Vil du at logoen, maskoten eller fargene dine skal møte barna og foreldrene? Prøv forhåndsvisningen under.',
+      presetLabel: 'Velg eksempelbedrift:',
+      presets: [
+        {
+          id: 'plixiplay',
+          name: 'Standard PlixiPlay',
+          brandTitle: 'PlixiPlay Arcade',
+          idleText: 'Velkommen! Trykk på skjermen for å spille.',
+          gameBanner: '24 trygge barnespill',
+          accent: '#FF5A1F',
+          bg: '#FFB703',
+          badge: 'Original',
+        },
+        {
+          id: 'dental',
+          name: 'Nordic Tannklinikk',
+          brandTitle: 'Nordic Smil',
+          idleText: 'Velkommen til Nordic Tannklinikk — spill mens du venter!',
+          gameBanner: 'Puss & Lek Edition',
+          accent: '#0EA5E9',
+          bg: '#E0F2FE',
+          badge: 'Kundebrandet',
+        },
+        {
+          id: 'hotel',
+          name: 'Fjord Hotell',
+          brandTitle: 'Fjord Kids Club',
+          idleText: 'Velkommen til Fjord Hotell! Frokost serveres 07–10.',
+          gameBanner: 'Fjord Maskot-utgave',
+          accent: '#10B981',
+          bg: '#D1FAE5',
+          badge: 'Kundebrandet',
+        },
+      ],
+      tier1Title: 'Skjerm- & menybranding',
+      tier1Price: '4 900 kr engangs',
+      tier1Desc:
+        'Din logo, fargepalett og egen velkomst-/skjermsparer når ingen spiller. Perfekt for åpningstider eller kampanjer.',
+      tier2Title: 'Branding per spill',
+      tier2Price: 'Fra 1 590 kr / spill',
+      tier2Desc:
+        'Vi integrerer logo, farger eller maskot direkte inne i selve spillene — med gode pakkerabatter ved 5, 10 eller alle 24 spill.',
+      cta: 'Beregn branding i kalkulator',
+    },
+    calculator: {
+      eyebrow: 'Transparent prising',
+      title: 'Bygg din PlixiPlay-pakke',
+      subtitle:
+        'Velg mellom forutsigbar månedsleie (as a Service) eller engangskjøp. Sender du forespørsel på flere skjermer, gir vi gjerne et skreddersydd pakketilbud.',
+      modeRent: 'PlixiPlay as a Service (Leie)',
+      modeRentSub: '36 mnd · Drift, nye spill & byttegaranti inkludert',
+      modeBuy: 'Kjøp skjerm',
+      modeBuySub: 'Engangsinvestering · Valgfri PlixiCare driftsavtale',
+      stepModel: '1. Velg skjermstørrelse og antall',
+      quantityLabel: 'Antall skjermer',
+      stepGames: '2. Velg spillpakke',
+      stepCare: '3. Drift & trygghet (PlixiCare)',
+      careIncludedTitle: 'PlixiCare er inkludert i leieprisen',
+      careIncludedDesc:
+        'Automatisk fjernstyring (MDM), programvareoppdateringer, nye spill, norsk support og rask byttegaranti.',
+      careBuyTitle: 'Legg til PlixiCare driftsavtale',
+      careBuyDesc:
+        'Fjernovervåkning, automatiske oppdateringer, nye spill etter hvert som de lanseres, samt norsk support og byttegaranti.',
+      stepBranding: '4. Valgfri kundebranding',
+      menuBrandingTitle: 'Skjerm- & menybranding (engangs)',
+      menuBrandingDesc: 'Egen logo, farger og tilpasset skjermsparer/velkomstbilde.',
+      gameBrandingTitle: 'Spill-branding (antall spill som brandes)',
+      gameBrandingDesc: 'Tilpasses én gang og gjelder på tvers av alle dine skjermer.',
+      gamesCountUnit: 'spill',
+      summaryTitle: 'Estimert oppsett',
+      summaryModel: 'Maskinvare',
+      summaryGames: 'Spillpakke',
+      summaryCare: 'Drift (PlixiCare)',
+      summaryBranding: 'Branding',
+      oneTimeLabel: 'Engangskostnad',
+      monthlyLabel: 'Månedlig kostnad',
+      bindingNote: '36 mnd leieperiode · alt inkludert',
+      exVatNote: 'Alle priser er veiledende eks. mva.',
+      negotiationNote: 'Flere skjermer eller kjedekunde? Vi tilpasser tilbudet når du tar kontakt.',
+      ctaSend: 'Send dette oppsettet for tilbud',
+      included: 'Inkludert',
+      none: 'Ikke valgt',
+    },
+    trust: {
+      eyebrow: 'Laget for daglig B2B-bruk',
+      title: 'Null vedlikehold for deg og dine ansatte',
+      items: [
+        {
+          title: 'Herdet glass & enkel rengjøring',
+          desc: 'Front i slitesterkt herdet glass uten støvkanter — tåler sprit og daglig desinfisering.',
+        },
+        {
+          title: 'Låst kiosk-modus',
+          desc: 'Barn kommer aldri ut til Android-menyer, nettleser eller innstillinger.',
+        },
+        {
+          title: 'Fungerer både med og uten nett',
+          desc: 'Spillene ligger lokalt på skjermen. Koble til Wi-Fi kun når du ønsker oppdateringer.',
+        },
+        {
+          title: 'Norsk support & rask utskifting',
+          desc: 'Du snakker direkte med oss i Norge — ikke en supportkø på andre siden av kloden.',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Ofte stilte spørsmål',
+      title: 'Alt du lurer på før bestilling',
+      items: [
+        {
+          q: 'Må skjermene være koblet til internett hele tiden?',
+          a: 'Nei. Alle spillene lagres lokalt på skjermen og fungerer 100 % offline. Internett (Wi-Fi eller kabel) trengs bare hvis du vil motta fjernoppdateringer og nye spill automatisk.',
+        },
+        {
+          q: 'Hva er forskjellen på Kjøp og PlixiPlay as a Service (Leie)?',
+          a: 'Ved leie slipper du stor oppstartsinvestering og får alt inkludert i én fast månedspris (skjerm, drift, nye spill og byttegaranti over 36 mnd). Ved kjøp eier du skjermen selv fra dag én, og kan velge månedlig PlixiCare driftsavtale i tillegg.',
+        },
+        {
+          q: 'Kan vi bytte spill eller oppgradere fra 8 til 24 spill senere?',
+          a: 'Ja! Siden hele plattformen er vår egen, kan vi aktivere flere spillpakker eller kundebrandede spill i etterkant uten at du må bytte skjerm.',
+        },
+        {
+          q: 'Hvordan fungerer branding av spillene?',
+          a: 'Du sender oss logo og fargeprofil. Vi tilpasser menyen/skjermspareren og/eller legger inn logo og farger direkte i de spillene du ønsker. Betales én gang per brandet spill og kan brukes på alle skjermene deres.',
+        },
+        {
+          q: 'Hva slags strøm og montering trengs?',
+          a: 'Skjermene bruker vanlig stikkontakt (230V) og har standard VESA-feste på baksiden. Vi kan levere med veggfeste, bordstativ eller frittstående gulvstativ.',
+        },
+        {
+          q: 'Gir dere rabatt ved kjøp eller leie av flere skjermer?',
+          a: 'Ja, prisene på nettsiden er veiledende listepriser. Ta kontakt for kjedeløsninger eller flere skjermer, så setter vi sammen et godt pakketilbud.',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'Klar for å se PlixiPlay i aksjon?',
+      title: 'Be om tilbud eller digital demo',
+      subtitle:
+        'Fyll ut skjemaet under med oppsettet ditt, så tar vi kontakt innen én virkedag med et uforpliktende tilbud.',
+      companyLabel: 'Bedrift / klinikk',
+      nameLabel: 'Kontaktperson',
+      emailLabel: 'E-post',
+      phoneLabel: 'Telefon (valgfritt)',
+      summaryLabel: 'Valgt konfigurasjon fra kalkulator',
+      messageLabel: 'Spørsmål eller ønsker (f.eks. feste, branding, antall)',
+      messagePlaceholder: 'Fortell gjerne litt om lokalet og når dere ønsker oppstart...',
+      submitBtn: 'Send forespørsel',
+      mailtoFallback: 'Åpne i e-postprogrammet mitt i stedet',
+      directEmailLabel: 'Eller send e-post direkte til',
+      successTitle: 'Takk for forespørselen!',
+      successDesc:
+        'Oppsettet ditt er klargjort. Klikk på knappen under hvis du vil sende det direkte via ditt e-postprogram nå med en gang, eller vent på svar fra oss.',
+      sendAnother: 'Lag ny forespørsel',
+    },
+    footer: {
+      tagline: 'Interaktive, reklamefrie barneskjermer for bedrifter.',
+      rights: 'Alle rettigheter reservert.',
+      linksTitle: 'Snarveier',
+      contactTitle: 'Kontakt',
+    },
+  },
+  en: {
+    metaTitle: 'PlixiPlay — Interactive Kids Touchscreens for Businesses',
+    nav: {
+      models: 'Models',
+      games: 'Games',
+      branding: 'Branding',
+      pricing: 'Pricing',
+      faq: 'FAQ',
+      cta: 'Request Quote',
+    },
+    hero: {
+      eyebrow: 'Nordic B2B solution for family-friendly spaces',
+      titleLead: 'Calmer waiting rooms.',
+      titleHighlight: 'Happier kids.',
+      subtitle:
+        'Commercial Android touchscreens in three sizes loaded with up to 24 ad-free, in-house kids games — with optional custom brand integration.',
+      primaryCta: 'Configure & price',
+      secondaryCta: 'Explore the games',
+      trustChips: [
+        '24 in-house games',
+        '100% ad-free',
+        'Works offline',
+        'Nordic support & warranty',
+      ],
+      mockupHeader: 'Tap a game tile to preview',
+      mockupTapHint: 'Interactive preview',
+      mockupPlaying: 'Now playing',
+      mockupBack: 'Back to menu',
+    },
+    industries: {
+      eyebrow: 'Built for family venues',
+      title: 'Turn wait time into quality time',
+      subtitle:
+        'When children are happily engaged, parents can focus on their appointment, meal, or purchase without stress.',
+      items: [
+        {
+          icon: '🦷',
+          title: 'Dental & medical clinics',
+          desc: 'Reduces pre-appointment anxiety and wipes clean between patients.',
+        },
+        {
+          icon: '🍽️',
+          title: 'Restaurants & cafés',
+          desc: 'Gives families a relaxed dining experience with zero loose toy clutter.',
+        },
+        {
+          icon: '🚗',
+          title: 'Car dealerships & service',
+          desc: 'Lets parents focus on advisors while kids play safely nearby.',
+        },
+        {
+          icon: '🏨',
+          title: 'Hotels, ferries & travel',
+          desc: 'Commercial durability built for high-traffic lobbies and lounges.',
+        },
+        {
+          icon: '🛍️',
+          title: 'Retail & shopping centers',
+          desc: 'Creates a welcoming family corner that increases dwell time.',
+        },
+        {
+          icon: '✂️',
+          title: 'Salons & service desks',
+          desc: 'Compact footprints that fit tight spaces with zero maintenance.',
+        },
+      ],
+    },
+    models: {
+      eyebrow: 'Three commercial sizes',
+      title: 'Pick the screen built for your space',
+      subtitle:
+        'Every unit runs locked-down commercial Android with tempered glass and flexible mounting. All prices ex. VAT.',
+      buyLabel: 'Buy from',
+      rentLabel: 'Rent (36 mo) from',
+      perMonth: '/mo',
+      exVat: 'ex. VAT',
+      selectBtn: 'Select in calculator',
+      mountsTitle: 'Flexible mounting options',
+      mounts: [
+        {
+          title: 'Wall Mount',
+          desc: 'Flush, tamper-proof installation at kid-friendly height.',
+        },
+        {
+          title: 'Counter & Table Stand',
+          desc: 'Angled desktop stand for reception counters or play tables.',
+        },
+        {
+          title: 'Freestanding Floor Kiosk',
+          desc: 'Heavy-duty pedestal stand you can position anywhere in the room.',
+        },
+      ],
+      specsNote: 'Includes 8 starter games · Upgradeable to 16 or all 24 games anytime',
+    },
+    games: {
+      eyebrow: '24 in-house games',
+      title: 'Playful fun with zero ads or Wi-Fi dependency',
+      subtitle:
+        'Because we build all 24 games in-house, every experience is cohesive, child-safe, responsive, and continuously updated.',
+      note: 'Below is a preview from our 24-game library. New titles are added regularly.',
+      categories: [
+        { id: 'all', label: 'All categories' },
+        { id: 'puzzle', label: 'Puzzles' },
+        { id: 'creative', label: 'Creative' },
+        { id: 'action', label: 'Action' },
+        { id: 'learning', label: 'Learning' },
+      ],
+      agePrefix: 'Ages',
+      safetyPills: [
+        'Zero ads',
+        'No in-app purchases',
+        'Locked kiosk mode',
+        'Runs 100% offline',
+      ],
+    },
+    branding: {
+      eyebrow: 'Custom Brand Integration',
+      title: 'Put your brand inside the play experience',
+      subtitle:
+        'Want your logo, colors, or mascot to welcome families? Switch presets below to see live customization in action.',
+      presetLabel: 'Preview brand preset:',
+      presets: [
+        {
+          id: 'plixiplay',
+          name: 'Standard PlixiPlay',
+          brandTitle: 'PlixiPlay Arcade',
+          idleText: 'Welcome! Tap anywhere to start playing.',
+          gameBanner: '24 safe kids games',
+          accent: '#FF5A1F',
+          bg: '#FFB703',
+          badge: 'Original',
+        },
+        {
+          id: 'dental',
+          name: 'Nordic Dental Clinic',
+          brandTitle: 'Nordic Smile',
+          idleText: 'Welcome to Nordic Dental — play while you wait!',
+          gameBanner: 'Brush & Play Edition',
+          accent: '#0EA5E9',
+          bg: '#E0F2FE',
+          badge: 'Custom Branded',
+        },
+        {
+          id: 'hotel',
+          name: 'Fjord Hotel',
+          brandTitle: 'Fjord Kids Club',
+          idleText: 'Welcome to Fjord Hotel! Breakfast served 07–10.',
+          gameBanner: 'Fjord Mascot Edition',
+          accent: '#10B981',
+          bg: '#D1FAE5',
+          badge: 'Custom Branded',
+        },
+      ],
+      tier1Title: 'Screen & Menu Branding',
+      tier1Price: '€420 one-time',
+      tier1Desc:
+        'Your logo, brand colors, and custom idle/screensaver banner when no one is playing.',
+      tier2Title: 'Per-Game Branding',
+      tier2Price: 'From €140 / game',
+      tier2Desc:
+        'We embed your logo, palette, or mascot inside the games themselves — with volume tiers at 5, 10, or all 24 games.',
+      cta: 'Configure branding below',
+    },
+    calculator: {
+      eyebrow: 'Transparent B2B pricing',
+      title: 'Build your PlixiPlay package',
+      subtitle:
+        'Choose between all-inclusive monthly PlixiPlay as a Service or outright purchase. Ordering multiple units? We offer tailored volume pricing.',
+      modeRent: 'PlixiPlay as a Service (Rent)',
+      modeRentSub: '36 mo · Operations, new games & swap warranty included',
+      modeBuy: 'Purchase outright',
+      modeBuySub: 'One-time hardware · Optional PlixiCare plan',
+      stepModel: '1. Select screen size & quantity',
+      quantityLabel: 'Number of screens',
+      stepGames: '2. Choose game pack',
+      stepCare: '3. Operations & warranty (PlixiCare)',
+      careIncludedTitle: 'PlixiCare is included in your monthly plan',
+      careIncludedDesc:
+        'Remote device management (MDM), automatic updates, new games, direct support, and fast swap warranty.',
+      careBuyTitle: 'Add PlixiCare operations plan',
+      careBuyDesc:
+        'Remote monitoring, automatic updates, access to new games as we release them, and extended swap warranty.',
+      stepBranding: '4. Optional custom branding',
+      menuBrandingTitle: 'Screen & menu branding (one-time)',
+      menuBrandingDesc: 'Custom logo, brand palette, and welcome screensaver.',
+      gameBrandingTitle: 'Per-game branding (number of branded games)',
+      gameBrandingDesc: 'Configured once and deployed across all your screens.',
+      gamesCountUnit: 'games',
+      summaryTitle: 'Estimated configuration',
+      summaryModel: 'Hardware',
+      summaryGames: 'Game pack',
+      summaryCare: 'Operations (PlixiCare)',
+      summaryBranding: 'Branding',
+      oneTimeLabel: 'One-time total',
+      monthlyLabel: 'Monthly total',
+      bindingNote: '36-month service term · all-inclusive',
+      exVatNote: 'All list prices shown ex. VAT.',
+      negotiationNote: 'Multi-unit or chain rollout? Request a tailored quote for volume terms.',
+      ctaSend: 'Request quote with this setup',
+      included: 'Included',
+      none: 'None',
+    },
+    trust: {
+      eyebrow: 'Commercial reliability',
+      title: 'Zero daily maintenance for your staff',
+      items: [
+        {
+          title: 'Tempered glass & easy wipe-down',
+          desc: 'Flush edge-to-edge tempered glass built to withstand daily sanitizing.',
+        },
+        {
+          title: 'Tamper-proof kiosk lock',
+          desc: 'Kids stay inside PlixiPlay — never accessing Android settings or browsers.',
+        },
+        {
+          title: 'Offline-first reliability',
+          desc: 'All games run locally on-device. Wi-Fi is only needed for remote updates.',
+        },
+        {
+          title: 'Direct Nordic support & warranty',
+          desc: 'Fast, personal support directly from our team without global call-center queues.',
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: 'Everything you need to know',
+      items: [
+        {
+          q: 'Do the screens need constant internet access?',
+          a: 'No. Every game runs locally on the device and works 100% offline. Wi-Fi or Ethernet is only needed when you want remote updates and new game drops.',
+        },
+        {
+          q: 'What is the difference between Purchase and PlixiPlay as a Service?',
+          a: 'As a Service spreads the cost over a predictable 36-month subscription with hardware, PlixiCare management, new games, and swap warranty included. Purchasing gives you outright ownership with optional PlixiCare.',
+        },
+        {
+          q: 'Can we upgrade from 8 to 16 or 24 games later?',
+          a: 'Yes! Since we own the entire software stack, we can unlock additional game packs or branded games remotely at any time.',
+        },
+        {
+          q: 'How does custom game branding work?',
+          a: 'Send us your logo and brand guidelines. We customize the idle screen/menu and/or integrate your brand assets inside your chosen games as a one-time fee reusable across all your units.',
+        },
+        {
+          q: 'How are the screens mounted and powered?',
+          a: 'Each unit plugs into a standard power outlet and features a VESA mount on the back. Choose wall mount, angled counter stand, or freestanding floor kiosk.',
+        },
+        {
+          q: 'Do you offer discounts for multiple screens?',
+          a: 'Yes — prices shown here are standard list rates. Contact us with your quantity and requirements for a tailored multi-unit quote.',
+        },
+      ],
+    },
+    contact: {
+      eyebrow: 'Ready to see PlixiPlay in action?',
+      title: 'Request a quote or live demo',
+      subtitle:
+        'Send your selected configuration below and we will reply within one business day with a tailored proposal.',
+      companyLabel: 'Company / clinic',
+      nameLabel: 'Contact name',
+      emailLabel: 'Email',
+      phoneLabel: 'Phone (optional)',
+      summaryLabel: 'Selected configuration',
+      messageLabel: 'Notes or questions (mounting, branding, timeline)',
+      messagePlaceholder: 'Tell us briefly about your venue and desired timeline...',
+      submitBtn: 'Send quote request',
+      mailtoFallback: 'Open in my email client instead',
+      directEmailLabel: 'Or email us directly at',
+      successTitle: 'Request prepared!',
+      successDesc:
+        'Your configuration summary is ready. Click below to send it directly via your email client right away, or wait for our follow-up.',
+      sendAnother: 'Edit or send another request',
+    },
+    footer: {
+      tagline: 'Interactive, ad-free kids touchscreens for businesses.',
+      rights: 'All rights reserved.',
+      linksTitle: 'Navigation',
+      contactTitle: 'Contact',
+    },
+  },
+};

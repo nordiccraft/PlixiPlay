@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --color-plum: #230B38;
+  --color-plum-light: #3A1759;
+  --color-sunny: #FFB703;
+  --color-sunny-soft: #FFD166;
+  --color-coral: #FF5A1F;
+  --color-electric: #3B82F6;
+  --color-canvas: #FFFDF9;
+  --color-warm: #FFF6E9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-plum);
+    background-color: var(--color-canvas);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.plixi-card-shadow {
+  box-shadow: 0 10px 30px -10px rgba(35, 11, 56, 0.12), 0 4px 10px -4px rgba(35, 11, 56, 0.06);
+}
+
+.plixi-pop-shadow {
+  box-shadow: 0 6px 0 0 #230B38;
+}
+
+.plixi-pop-shadow-sm {
+  box-shadow: 0 4px 0 0 #230B38;
+}

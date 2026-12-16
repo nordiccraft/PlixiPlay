@@ -198,11 +198,11 @@ export const TRANSLATIONS: Record<
       titleLead: 'Fornøyde gjester.',
       titleHighlight: 'Gladere barn.',
       subtitle:
-        'Robuste, Android-baserte touchskjermer i tre størrelser med inntil 24 egenutviklede, reklamefrie spill — og mulighet for full kundebranding.',
+        'Robuste, Android-baserte touchskjermer i tre størrelser med et stadig voksende utvalg egenutviklede, reklamefrie spill — og mulighet for full kundebranding.',
       primaryCta: 'Beregn pris & pakke',
       secondaryCta: 'Utforsk spillene',
       trustChips: [
-        '24 egenutviklede spill',
+        'Egenutviklede barnespill',
         '100 % reklamefri',
         'Fungerer offline',
         'Norsk support & drift',
@@ -303,7 +303,7 @@ export const TRANSLATIONS: Record<
       },
     },
     games: {
-      eyebrow: '24 egenutviklede spill',
+      eyebrow: 'Egenutviklet spillbibliotek',
       title: 'Leken moro uten reklame eller nettkrav',
       subtitle:
         'Fordi vi utvikler alle spillene selv, får du en trygg, rask og sammenhengende opplevelse som oppdateres fortløpende.',
@@ -360,7 +360,7 @@ export const TRANSLATIONS: Record<
           name: 'Standard PlixiPlay',
           brandTitle: 'PlixiPlay Arcade',
           idleText: 'Velkommen! Trykk på skjermen for å spille.',
-          gameBanner: '24 trygge barnespill',
+          gameBanner: 'Trygge, reklamefrie barnespill',
           accent: '#FF5A1F',
           bg: '#FFB703',
           badge: 'Original',
@@ -548,11 +548,11 @@ export const TRANSLATIONS: Record<
       titleLead: 'Relaxed guests.',
       titleHighlight: 'Happier kids.',
       subtitle:
-        'Commercial Android touchscreens in three sizes loaded with up to 24 ad-free, in-house kids games — with optional custom brand integration.',
+        'Commercial Android touchscreens in three sizes loaded with a growing library of ad-free, in-house kids games — with optional custom brand integration.',
       primaryCta: 'Configure & price',
       secondaryCta: 'Explore the games',
       trustChips: [
-        '24 in-house games',
+        'In-house kids games',
         '100% ad-free',
         'Works offline',
         'Nordic support & warranty',
@@ -653,7 +653,7 @@ export const TRANSLATIONS: Record<
       },
     },
     games: {
-      eyebrow: '24 in-house games',
+      eyebrow: 'In-house game library',
       title: 'Playful fun with zero ads or Wi-Fi dependency',
       subtitle:
         'Because we build all 24 games in-house, every experience is cohesive, child-safe, responsive, and continuously updated.',
@@ -710,7 +710,7 @@ export const TRANSLATIONS: Record<
           name: 'Standard PlixiPlay',
           brandTitle: 'PlixiPlay Arcade',
           idleText: 'Welcome! Tap anywhere to start playing.',
-          gameBanner: '24 safe kids games',
+          gameBanner: 'Safe, ad-free kids games',
           accent: '#FF5A1F',
           bg: '#FFB703',
           badge: 'Original',

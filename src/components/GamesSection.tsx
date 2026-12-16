@@ -8,6 +8,34 @@ interface GamesSectionProps {
   lang: Lang;
 }
 
+interface MascotTheme {
+  image: string;
+  cardClass: string;
+  badgeClass: string;
+  glowClass: string;
+}
+
+const MASCOT_THEME: Record<'plixi' | 'roxie' | 'trixi', MascotTheme> = {
+  plixi: {
+    image: '/images/mascots/plixi-jump.png',
+    cardClass: 'border-sunny/50 bg-gradient-to-br from-sunny/25 via-sunny/10 to-warm',
+    badgeClass: 'bg-sunny text-plum',
+    glowClass: 'bg-sunny/35',
+  },
+  roxie: {
+    image: '/images/mascots/roxie-star.png',
+    cardClass: 'border-coral/35 bg-gradient-to-br from-coral/20 via-coral/10 to-warm',
+    badgeClass: 'bg-coral text-white',
+    glowClass: 'bg-coral/25',
+  },
+  trixi: {
+    image: '/images/mascots/trixi-star.png',
+    cardClass: 'border-electric/35 bg-gradient-to-br from-electric/20 via-electric/10 to-warm',
+    badgeClass: 'bg-electric text-white',
+    glowClass: 'bg-electric/25',
+  },
+};
+
 export function GamesSection({ lang }: GamesSectionProps) {
   const [category, setCategory] = useState<GameCategory>('all');
   const t = TRANSLATIONS[lang].games;
@@ -95,6 +123,56 @@ export function GamesSection({ lang }: GamesSectionProps) {
         <p className="mt-8 text-center text-xs font-medium text-plum/60">
           {t.note}
         </p>
+
+        {/* Meet the PlixiPlay Crew mascot showcase */}
+        <div className="mt-16 sm:mt-20">
+          <div className="mx-auto max-w-2xl text-center">
+            <h3 className="font-display text-2xl font-bold text-plum sm:text-3xl">
+              {t.crew.title}
+            </h3>
+            <p className="mt-2 text-sm text-plum/75 sm:text-base">
+              {t.crew.subtitle}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {t.crew.members.map((member) => {
+              const theme = MASCOT_THEME[member.id];
+              return (
+                <div
+                  key={member.id}
+                  className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 p-6 plixi-card-shadow transition hover:-translate-y-1 ${theme.cardClass}`}
+                >
+                  <div className="relative flex h-48 items-center justify-center">
+                    <div
+                      aria-hidden="true"
+                      className={`absolute h-36 w-36 rounded-full blur-2xl transition-transform duration-300 group-hover:scale-110 ${theme.glowClass}`}
+                    />
+                    <img
+                      src={theme.image}
+                      alt={member.name}
+                      loading="lazy"
+                      className="relative z-10 max-h-44 w-auto object-contain drop-shadow-[0_12px_18px_rgba(35,11,56,0.16)] transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="mt-2 flex flex-1 flex-col items-start">
+                    <span
+                      className={`inline-flex rounded-full px-3 py-1 text-[11px] font-bold ${theme.badgeClass}`}
+                    >
+                      {member.role}
+                    </span>
+                    <h4 className="mt-3 font-display text-2xl font-bold text-plum">
+                      {member.name}
+                    </h4>
+                    <p className="mt-1.5 text-sm leading-relaxed text-plum/80">
+                      {member.bio}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

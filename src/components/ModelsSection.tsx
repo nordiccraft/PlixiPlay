@@ -77,6 +77,11 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
                     {size} · {mount}
                   </span>
                 </div>
+                {model.id === 'plixiplay' && (
+                  <p className="-mt-2 mb-4 text-[11px] font-medium leading-snug text-plum/65">
+                    {t.frameStripesNote}
+                  </p>
+                )}
 
                 <h3 className="font-display text-2xl font-bold text-plum">
                   {model.name}
@@ -133,8 +138,49 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
           })}
         </div>
 
-        {/* Mounting options + spec summary */}
+        {/* Real 15.6" PlixiPlay hardware showcase */}
         <div className="mt-12 rounded-3xl border border-plum/10 bg-white p-6 sm:p-8 plixi-card-shadow">
+          <div className="max-w-2xl">
+            <h3 className="font-display text-xl font-bold text-plum sm:text-2xl">
+              {t.realHardware.title}
+            </h3>
+            <p className="mt-1.5 text-sm text-plum/75">
+              {t.realHardware.subtitle}
+            </p>
+          </div>
+          <div className="mt-6 grid gap-6 md:grid-cols-2">
+            {[
+              {
+                src: '/images/plixiplay-15-menu.png',
+                caption: t.realHardware.menuCaption,
+              },
+              {
+                src: '/images/plixiplay-15-idle.png',
+                caption: t.realHardware.idleCaption,
+              },
+            ].map((shot) => (
+              <figure
+                key={shot.src}
+                className="group overflow-hidden rounded-2xl border border-plum/10 bg-warm/40"
+              >
+                <div className="overflow-hidden">
+                  <img
+                    src={shot.src}
+                    alt={shot.caption}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <figcaption className="border-t border-plum/10 bg-white px-4 py-3 text-sm font-semibold text-plum">
+                  {shot.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        {/* Mounting options + spec summary */}
+        <div className="mt-10 rounded-3xl border border-plum/10 bg-white p-6 sm:p-8 plixi-card-shadow">
           <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
             <h3 className="font-display text-xl font-bold text-plum">
               {t.mountsTitle}

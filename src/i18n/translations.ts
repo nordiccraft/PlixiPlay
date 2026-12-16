@@ -47,6 +47,13 @@ export const TRANSLATIONS: Record<
       specsNote: string;
       colorsTitle: string;
       colorsNote: string;
+      frameStripesNote: string;
+      realHardware: {
+        title: string;
+        subtitle: string;
+        menuCaption: string;
+        idleCaption: string;
+      };
     };
     games: {
       eyebrow: string;
@@ -56,6 +63,16 @@ export const TRANSLATIONS: Record<
       categories: { id: 'all' | 'puzzle' | 'creative' | 'action' | 'learning'; label: string }[];
       agePrefix: string;
       safetyPills: string[];
+      crew: {
+        title: string;
+        subtitle: string;
+        members: {
+          id: 'plixi' | 'roxie' | 'trixi';
+          name: string;
+          role: string;
+          bio: string;
+        }[];
+      };
     };
     branding: {
       eyebrow: string;
@@ -268,6 +285,14 @@ export const TRANSLATIONS: Record<
       colorsTitle: 'Valgfri farge på hus & brakett',
       colorsNote:
         'Velg blant 5 standardfarger inkludert i prisen — eller egen bedrifts-/RAL-farge mot tillegg.',
+      frameStripesNote: 'Stripen på rammen viser alle 5 standardfargene du kan velge mellom.',
+      realHardware: {
+        title: 'Ekte bilder av PlixiPlay 15,6"',
+        subtitle:
+          'Se hvordan vår fysiske 15,6"-skjerm ser ut i bruk — både med vår egen spillmeny og i hvilemodus.',
+        menuCaption: 'Spillmeny med PlixiPlay & maskoter',
+        idleCaption: 'Hvilemodus / skjermsparer',
+      },
     },
     games: {
       eyebrow: '24 egenutviklede spill',
@@ -289,6 +314,31 @@ export const TRANSLATIONS: Record<
         'Låst kiosk-modus',
         'Kjører lokalt uten Wi-Fi',
       ],
+      crew: {
+        title: 'Møt PlixiPlay-gjengen',
+        subtitle:
+          'Våre tre egne maskoter ønsker barna velkommen i spillmenyen og gjør det lekende lett å finne nye favoritter.',
+        members: [
+          {
+            id: 'plixi',
+            name: 'Plixi',
+            role: 'Leken leder · Hjernetrim & bokstaver',
+            bio: 'Den blide gule lederen som guider barna trygt gjennom tall, bokstaver og lure oppgaver i eget tempo.',
+          },
+          {
+            id: 'roxie',
+            name: 'Roxie',
+            role: 'Energisk racer · Fart & action',
+            bio: 'Alltid klar for fart, reaksjonsspill og spennende utfordringer som gir skikkelig mestringsglede.',
+          },
+          {
+            id: 'trixi',
+            name: 'Trixi',
+            role: 'Nysgjerrig utforsker · Kreativitet',
+            bio: 'Elsker farger, tegning og fantasifulle verdener der små kunstnere får skape sine egne eventyr.',
+          },
+        ],
+      },
     },
     branding: {
       eyebrow: 'Skreddersydd merkevare',
@@ -581,6 +631,14 @@ export const TRANSLATIONS: Record<
       colorsTitle: 'Enclosure & bracket colors',
       colorsNote:
         'Choose from 5 included standard colors — or powder-coated in your custom RAL brand color for an additional fee.',
+      frameStripesNote: 'The diagonal stripes on the bezel showcase all 5 standard frame colors.',
+      realHardware: {
+        title: 'Real photos of PlixiPlay 15.6"',
+        subtitle:
+          'See our real 15.6" unit up close — showing both the mascot game launcher and the idle attract screen.',
+        menuCaption: 'Game launcher with PlixiPlay & mascots',
+        idleCaption: 'Idle / attract screen',
+      },
     },
     games: {
       eyebrow: '24 in-house games',
@@ -602,6 +660,31 @@ export const TRANSLATIONS: Record<
         'Locked kiosk mode',
         'Runs 100% offline',
       ],
+      crew: {
+        title: 'Meet the PlixiPlay Crew',
+        subtitle:
+          'Our three original mascots greet kids on the home screen and guide them into playful, age-appropriate worlds.',
+        members: [
+          {
+            id: 'plixi',
+            name: 'Plixi',
+            role: 'Playful leader · Puzzles & letters',
+            bio: 'Our cheerful yellow guide who helps kids explore letters, patterns, and brain-teasers at their own pace.',
+          },
+          {
+            id: 'roxie',
+            name: 'Roxie',
+            role: 'Energetic racer · Action star',
+            bio: 'Always ready for high-energy challenges, quick reflexes, and upbeat mini-games full of movement.',
+          },
+          {
+            id: 'trixi',
+            name: 'Trixi',
+            role: 'Curious explorer · Creative artist',
+            bio: 'Loves colors, sketching, and imaginative play — inspiring young creators to experiment and build.',
+          },
+        ],
+      },
     },
     branding: {
       eyebrow: 'Custom Brand Integration',

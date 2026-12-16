@@ -49,6 +49,8 @@ export const TRANSLATIONS: Record<
       specsNote: string;
       colorsTitle: string;
       colorsNote: string;
+      colorsAllLabel: string;
+      colorsClickHint: string;
       frameStripesNote: string;
       realHardware: {
         title: string;
@@ -289,13 +291,15 @@ export const TRANSLATIONS: Record<
       colorsTitle: 'Valgfri farge på hus & brakett',
       colorsNote:
         'Velg blant 5 standardfarger inkludert i prisen — eller egen bedrifts-/RAL-farge mot tillegg.',
+      colorsAllLabel: 'Alle 5 farger',
+      colorsClickHint: 'Klikk på en farge for å se hvordan rammen ser ut',
       frameStripesNote: 'Stripen på rammen viser alle 5 standardfargene du kan velge mellom.',
       realHardware: {
         title: 'Ekte bilder av PlixiPlay 15,6"',
         subtitle:
-          'Se hvordan vår fysiske 15,6"-skjerm ser ut i bruk — både med vår egen spillmeny og i hvilemodus.',
-        menuCaption: 'Spillmeny med PlixiPlay & maskoter',
-        idleCaption: 'Hvilemodus / skjermsparer',
+          'Se hvordan vår fysiske 15,6"-skjerm ser ut i bruk — her i familierestaurant og klinikkventerom.',
+        menuCaption: 'Spillmeny i familierestaurant (15,6")',
+        idleCaption: 'Hvilemodus i venterom (15,6")',
       },
     },
     games: {
@@ -637,13 +641,15 @@ export const TRANSLATIONS: Record<
       colorsTitle: 'Enclosure & bracket colors',
       colorsNote:
         'Choose from 5 included standard colors — or powder-coated in your custom RAL brand color for an additional fee.',
+      colorsAllLabel: 'All 5 colors',
+      colorsClickHint: 'Click any color below to preview the frame',
       frameStripesNote: 'The diagonal stripes on the bezel showcase all 5 standard frame colors.',
       realHardware: {
         title: 'Real photos of PlixiPlay 15.6"',
         subtitle:
-          'See our real 15.6" unit up close — showing both the mascot game launcher and the idle attract screen.',
-        menuCaption: 'Game launcher with PlixiPlay & mascots',
-        idleCaption: 'Idle / attract screen',
+          'See our real 15.6" unit up close in a family burger restaurant and a clinic waiting room.',
+        menuCaption: 'Game launcher in family restaurant (15.6")',
+        idleCaption: 'Idle screen in waiting room (15.6")',
       },
     },
     games: {

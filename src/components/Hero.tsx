@@ -1,5 +1,5 @@
 import { ArrowRight, CheckCircle2, Gamepad2, Sparkles, Star } from 'lucide-react';
-import { HARDWARE_MODELS, Lang, ModelId } from '../data/pricing';
+import { HARDWARE_MODELS, Lang } from '../data/pricing';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface HeroProps {
@@ -8,12 +8,6 @@ interface HeroProps {
 
 export function Hero({ lang }: HeroProps) {
   const t = TRANSLATIONS[lang].hero;
-
-  const widthClassMap: Record<ModelId, string> = {
-    plixiplay: 'w-[28%]',
-    pro: 'w-[33%]',
-    promax: 'w-[39%]',
-  };
 
   return (
     <section
@@ -84,10 +78,10 @@ export function Hero({ lang }: HeroProps) {
           </div>
         </div>
 
-        {/* Proportional 3-Screen Photo Comparison */}
+        {/* Studio 3-Size Lineup Comparison */}
         <div className="lg:col-span-7">
-          <div className="rounded-[28px] border border-plum/15 bg-white/90 p-4 plixi-card-shadow backdrop-blur-xs sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="rounded-[28px] border border-plum/15 bg-white/95 p-4 plixi-card-shadow backdrop-blur-xs sm:p-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <span className="font-display text-sm font-bold text-plum sm:text-base">
                 {t.sizeCompareTitle}
               </span>
@@ -96,7 +90,15 @@ export function Hero({ lang }: HeroProps) {
               </span>
             </div>
 
-            <div className="flex items-end gap-2.5 sm:gap-3.5">
+            <a href="#models" className="block overflow-hidden rounded-2xl bg-[#F6F3EC]">
+              <img
+                src="/images/plixiplay-lineup.png"
+                alt="PlixiPlay 15.6, 18.5 Pro, and 21.5 Pro Max side by side"
+                className="aspect-[16/9] w-full object-cover transition-transform duration-500 hover:scale-[1.015]"
+              />
+            </a>
+
+            <div className="mt-4 grid grid-cols-3 gap-2.5 sm:gap-3.5">
               {HARDWARE_MODELS.map((model) => {
                 const size = lang === 'no' ? model.sizeInches : model.sizeLabel;
                 const badge = lang === 'no' ? model.badgeNo : model.badgeEn;
@@ -105,36 +107,25 @@ export function Hero({ lang }: HeroProps) {
                   <a
                     key={model.id}
                     href="#models"
-                    className={`group flex flex-col rounded-2xl bg-canvas p-2 transition hover:-translate-y-1 sm:p-2.5 ${
-                      widthClassMap[model.id]
-                    } ${
+                    className={`flex flex-col justify-between rounded-2xl p-2.5 transition hover:-translate-y-0.5 sm:p-3 ${
                       model.popular
                         ? 'border-2 border-plum bg-warm plixi-pop-shadow-sm'
-                        : 'border border-plum/15 shadow-sm hover:border-plum/40'
+                        : 'border border-plum/15 bg-canvas hover:border-plum/40'
                     }`}
                   >
-                    {model.popular && (
-                      <div className="mb-1.5 inline-flex items-center justify-center gap-1 self-start rounded-full bg-sunny px-2 py-0.5 text-[10px] font-bold text-plum sm:px-2.5 sm:text-[11px]">
-                        <Star className="h-3 w-3 fill-plum" />
-                        <span>{badge}</span>
-                      </div>
-                    )}
-
-                    <div className="overflow-hidden rounded-xl bg-warm/60">
-                      <img
-                        src={model.image}
-                        alt={`${model.name} (${size})`}
-                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="mt-2 px-0.5">
-                      <div className="font-display text-xs font-bold text-plum sm:text-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-1">
+                      <span className="font-display text-xs font-bold text-plum sm:text-sm">
                         {model.name}
-                      </div>
-                      <div className="text-[11px] font-extrabold text-coral sm:text-xs">
-                        {size}
-                      </div>
+                      </span>
+                      {model.popular && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-sunny px-2 py-0.5 text-[10px] font-bold text-plum">
+                          <Star className="h-2.5 w-2.5 fill-plum" />
+                          <span>{badge}</span>
+                        </span>
+                      )}
+                    </div>
+                    <div className="mt-0.5 text-xs font-extrabold text-coral sm:text-sm">
+                      {size}
                     </div>
                   </a>
                 );

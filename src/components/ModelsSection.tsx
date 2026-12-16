@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowDownRight, ShieldCheck, Star } from 'lucide-react';
 import {
   CUSTOM_COLOR_PRICE,
@@ -9,6 +10,17 @@ import {
 } from '../data/pricing';
 import { TRANSLATIONS } from '../i18n/translations';
 
+type PreviewColorKey = 'all' | 'yellow' | 'coral' | 'blue' | 'white' | 'plum';
+
+const COLOR_PREVIEW_IMAGES: Record<PreviewColorKey, string> = {
+  all: '/images/plixiplay-15.png',
+  yellow: '/images/colors/frame-yellow.png',
+  coral: '/images/colors/frame-coral.png',
+  blue: '/images/colors/frame-blue.png',
+  white: '/images/colors/frame-white.png',
+  plum: '/images/colors/frame-plum.png',
+};
+
 interface ModelsSectionProps {
   lang: Lang;
   onSelectModel: (modelId: ModelId) => void;
@@ -16,6 +28,16 @@ interface ModelsSectionProps {
 
 export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
   const t = TRANSLATIONS[lang].models;
+  const [previewColor, setPreviewColor] = useState<PreviewColorKey>('all');
+
+  const standardColors = ENCLOSURE_COLORS.filter((c) => !c.isCustom);
+  const customColor = ENCLOSURE_COLORS.find((c) => c.isCustom);
+  const activeColorLabel =
+    previewColor === 'all'
+      ? t.colorsAllLabel
+      : lang === 'no'
+        ? (standardColors.find((c) => c.id === previewColor)?.labelNo ?? '')
+        : (standardColors.find((c) => c.id === previewColor)?.labelEn ?? '');
 
   return (
     <section id="models" className="bg-warm/70 py-16 sm:py-24">
@@ -220,36 +242,92 @@ export function ModelsSection({ lang, onSelectModel }: ModelsSectionProps) {
             })}
           </div>
 
-          {/* Enclosure & bracket color options */}
+          {/* Interactive Enclosure & Bracket Color Preview */}
           <div className="mt-8 border-t border-plum/10 pt-6">
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-              <div>
+            <div className="grid items-center gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <div className="relative overflow-hidden rounded-2xl border border-plum/15 bg-warm/40 shadow-sm">
+                  <img
+                    src={COLOR_PREVIEW_IMAGES[previewColor]}
+                    alt={`${t.colorsTitle} — ${activeColorLabel}`}
+                    className="aspect-[4/3] w-full object-cover transition-opacity duration-300"
+                  />
+                  <span className="absolute bottom-2.5 left-2.5 rounded-full bg-plum/90 px-3 py-1 text-[11px] font-bold text-white backdrop-blur-xs">
+                    {activeColorLabel}
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7">
                 <h4 className="font-display text-lg font-bold text-plum">
                   {t.colorsTitle}
                 </h4>
-                <p className="mt-0.5 text-xs text-plum/75">{t.colorsNote}</p>
-              </div>
-              <div className="mt-3 flex flex-wrap items-center gap-2.5 sm:mt-0">
-                {ENCLOSURE_COLORS.map((c) => (
-                  <div
-                    key={c.id}
-                    className="inline-flex items-center gap-2 rounded-full border border-plum/15 bg-canvas px-3 py-1.5 text-xs font-semibold text-plum"
+                <p className="mt-1 text-xs leading-relaxed text-plum/75">
+                  {t.colorsNote}
+                </p>
+                <p className="mt-2 text-xs font-bold text-coral">
+                  {t.colorsClickHint}
+                </p>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => setPreviewColor('all')}
+                    className={`inline-flex items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-xs font-bold transition ${
+                      previewColor === 'all'
+                        ? 'border-plum bg-warm text-plum plixi-pop-shadow-sm'
+                        : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                    }`}
                   >
                     <span
                       className="h-4 w-4 shrink-0 rounded-full border border-plum/25"
-                      style={{ background: c.hex }}
+                      style={{
+                        background:
+                          'linear-gradient(135deg, #FFB703 0%, #FF5A1F 25%, #2563EB 50%, #F8FAFC 75%, #230B38 100%)',
+                      }}
                     />
-                    <span>{lang === 'no' ? c.labelNo : c.labelEn}</span>
-                    {c.isCustom && (
+                    <span>{t.colorsAllLabel}</span>
+                  </button>
+
+                  {standardColors.map((c) => {
+                    const key = c.id as Exclude<PreviewColorKey, 'all'>;
+                    const active = previewColor === key;
+                    return (
+                      <button
+                        key={c.id}
+                        type="button"
+                        onClick={() => setPreviewColor(key)}
+                        className={`inline-flex items-center gap-2 rounded-full border-2 px-3.5 py-1.5 text-xs font-bold transition ${
+                          active
+                            ? 'border-plum bg-warm text-plum plixi-pop-shadow-sm'
+                            : 'border-plum/15 bg-canvas text-plum/80 hover:border-plum/40'
+                        }`}
+                      >
+                        <span
+                          className="h-4 w-4 shrink-0 rounded-full border border-plum/25"
+                          style={{ background: c.hex }}
+                        />
+                        <span>{lang === 'no' ? c.labelNo : c.labelEn}</span>
+                      </button>
+                    );
+                  })}
+
+                  {customColor && (
+                    <div className="inline-flex items-center gap-2 rounded-full border border-plum/15 bg-canvas px-3 py-1.5 text-xs font-semibold text-plum">
+                      <span
+                        className="h-4 w-4 shrink-0 rounded-full border border-plum/25"
+                        style={{ background: customColor.hex }}
+                      />
+                      <span>{lang === 'no' ? customColor.labelNo : customColor.labelEn}</span>
                       <span className="rounded-full bg-sunny/50 px-2 py-0.5 text-[10px] font-bold text-plum">
                         +{formatCurrency(
                           lang === 'no' ? CUSTOM_COLOR_PRICE.nok : CUSTOM_COLOR_PRICE.eur,
                           lang
                         )}
                       </span>
-                    )}
-                  </div>
-                ))}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>

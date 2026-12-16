@@ -27,7 +27,7 @@ export function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [calcState, setCalcState] = useState<CalculatorState>({
     mode: 'rent',
-    modelId: 'pro',
+    modelId: 'plixiplay',
     enclosureColor: 'coral',
     mountType: 'wall',
     quantity: 1,

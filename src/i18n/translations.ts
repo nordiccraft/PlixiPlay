@@ -24,6 +24,8 @@ export const TRANSLATIONS: Record<
       mockupTapHint: string;
       mockupPlaying: string;
       mockupBack: string;
+      sizeCompareTitle: string;
+      sizeCompareSub: string;
     };
     industries: {
       eyebrow: string;
@@ -191,7 +193,7 @@ export const TRANSLATIONS: Record<
     },
     hero: {
       eyebrow: 'Nordisk B2B-løsning for barnevennlige miljøer',
-      titleLead: 'Roligere venterom.',
+      titleLead: 'Fornøyde gjester.',
       titleHighlight: 'Gladere barn.',
       subtitle:
         'Robuste, Android-baserte touchskjermer i tre størrelser med inntil 24 egenutviklede, reklamefrie spill — og mulighet for full kundebranding.',
@@ -207,6 +209,8 @@ export const TRANSLATIONS: Record<
       mockupTapHint: 'Interaktiv forhåndsvisning',
       mockupPlaying: 'Spiller nå',
       mockupBack: 'Tilbake til meny',
+      sizeCompareTitle: 'Tre skjermstørrelser — samme robuste kvalitet',
+      sizeCompareSub: 'Klikk på en skjerm for å se spesifikasjoner og priser',
     },
     industries: {
       eyebrow: 'Hvor passer PlixiPlay?',
@@ -537,7 +541,7 @@ export const TRANSLATIONS: Record<
     },
     hero: {
       eyebrow: 'Nordic B2B solution for family-friendly spaces',
-      titleLead: 'Calmer waiting rooms.',
+      titleLead: 'Relaxed guests.',
       titleHighlight: 'Happier kids.',
       subtitle:
         'Commercial Android touchscreens in three sizes loaded with up to 24 ad-free, in-house kids games — with optional custom brand integration.',
@@ -553,6 +557,8 @@ export const TRANSLATIONS: Record<
       mockupTapHint: 'Interactive preview',
       mockupPlaying: 'Now playing',
       mockupBack: 'Back to menu',
+      sizeCompareTitle: 'Three screen sizes — same commercial quality',
+      sizeCompareSub: 'Click any screen to explore specs & pricing',
     },
     industries: {
       eyebrow: 'Built for family venues',

@@ -1,7 +1,5 @@
-import { useState } from 'react';
-import { ArrowRight, CheckCircle2, Gamepad2, RotateCcw, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Gamepad2, Sparkles, Star } from 'lucide-react';
 import { HARDWARE_MODELS, Lang, ModelId } from '../data/pricing';
-import { GAMES_CATALOG } from '../data/games';
 import { TRANSLATIONS } from '../i18n/translations';
 
 interface HeroProps {
@@ -10,20 +8,12 @@ interface HeroProps {
 
 export function Hero({ lang }: HeroProps) {
   const t = TRANSLATIONS[lang].hero;
-  const [previewModel, setPreviewModel] = useState<ModelId>('pro');
-  const [activeGameId, setActiveGameId] = useState<string | null>(null);
-  const [score, setScore] = useState(0);
 
-  const previewGames = GAMES_CATALOG.slice(0, 6);
-  const activeGame = previewGames.find((g) => g.id === activeGameId) ?? null;
-
-  const sizeScaleMap: Record<ModelId, string> = {
-    plixiplay: 'max-w-[360px]',
-    pro: 'max-w-[420px]',
-    promax: 'max-w-[480px]',
+  const widthClassMap: Record<ModelId, string> = {
+    plixiplay: 'w-[28%]',
+    pro: 'w-[33%]',
+    promax: 'w-[39%]',
   };
-
-  const activeModelObj = HARDWARE_MODELS.find((m) => m.id === previewModel)!;
 
   return (
     <section
@@ -33,8 +23,8 @@ export function Hero({ lang }: HeroProps) {
       <div className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-sunny/25 blur-3xl" />
       <div className="pointer-events-none absolute top-40 -left-24 h-72 w-72 rounded-full bg-coral/15 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div className="lg:col-span-6">
+      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="lg:col-span-5">
           <div className="inline-flex items-center gap-2 rounded-full border border-plum/15 bg-white px-3.5 py-1.5 text-xs font-bold tracking-wide text-plum shadow-sm">
             <Sparkles className="h-3.5 w-3.5 text-coral" />
             <span>{t.eyebrow}</span>
@@ -94,124 +84,62 @@ export function Hero({ lang }: HeroProps) {
           </div>
         </div>
 
-        {/* Interactive PlixiPlay Kiosk Mockup */}
-        <div className="flex flex-col items-center lg:col-span-6">
-          <div className="mb-4 flex flex-wrap items-center justify-center gap-2">
-            {HARDWARE_MODELS.map((m) => {
-              const active = previewModel === m.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => setPreviewModel(m.id)}
-                  className={`rounded-full border px-3.5 py-1.5 text-xs font-bold transition ${
-                    active
-                      ? 'border-plum bg-plum text-white shadow-sm'
-                      : 'border-plum/20 bg-white text-plum/75 hover:border-plum/50'
-                  }`}
-                >
-                  {m.name} ({lang === 'no' ? m.sizeInches : m.sizeLabel})
-                </button>
-              );
-            })}
-          </div>
-
-          <div
-            className={`w-full transition-all duration-300 ${sizeScaleMap[previewModel]}`}
-          >
-            {/* Outer Commercial Android Kiosk Bezel */}
-            <div className="rounded-[28px] border-4 border-plum bg-plum p-3.5 plixi-card-shadow sm:p-4">
-              {/* Top bezel bar */}
-              <div className="mb-2.5 flex items-center justify-between px-2">
-                <div className="flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-sunny" />
-                  <span className="text-[11px] font-bold tracking-wide text-white/90">
-                    {activeModelObj.name} ·{' '}
-                    {lang === 'no' ? activeModelObj.sizeInches : activeModelObj.sizeLabel}
-                  </span>
-                </div>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold text-sunny-soft">
-                  {t.mockupTapHint}
-                </span>
-              </div>
-
-              {/* Screen Surface */}
-              <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-amber-50 via-white to-sky-50 p-4">
-                {!activeGame ? (
-                  <>
-                    <div className="mb-3 flex items-center justify-between">
-                      <div className="flex items-center gap-2">
-                        <img src="/logo.png" alt="PlixiPlay" className="h-6 w-auto" />
-                      </div>
-                      <span className="rounded-full bg-sunny/30 px-2.5 py-0.5 text-[11px] font-bold text-plum">
-                        {t.mockupHeader}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-3 gap-2.5">
-                      {previewGames.map((game) => (
-                        <button
-                          key={game.id}
-                          type="button"
-                          onClick={() => {
-                            setActiveGameId(game.id);
-                            setScore(1);
-                          }}
-                          className={`group flex flex-col items-center justify-center rounded-2xl border-2 border-plum/15 bg-gradient-to-br ${game.gradient} p-3 text-white shadow-sm transition hover:-translate-y-0.5 hover:border-plum`}
-                        >
-                          <span className="text-2xl transition-transform group-hover:scale-110 sm:text-3xl">
-                            {game.emoji}
-                          </span>
-                          <span className="mt-1.5 line-clamp-1 text-[11px] font-bold">
-                            {lang === 'no' ? game.titleNo : game.titleEn}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </>
-                ) : (
-                  <div className="flex min-h-[212px] flex-col justify-between">
-                    <div className="flex items-center justify-between">
-                      <span className="rounded-full bg-plum/10 px-2.5 py-1 text-[11px] font-bold text-plum">
-                        {t.mockupPlaying}:{' '}
-                        {lang === 'no' ? activeGame.titleNo : activeGame.titleEn}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveGameId(null)}
-                        className="inline-flex items-center gap-1 rounded-full bg-plum px-2.5 py-1 text-[11px] font-bold text-white hover:bg-plum-light"
-                      >
-                        <RotateCcw className="h-3 w-3" />
-                        <span>{t.mockupBack}</span>
-                      </button>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setScore((s) => s + 1)}
-                      className={`my-3 flex flex-1 flex-col items-center justify-center rounded-2xl border-2 border-plum bg-gradient-to-br ${activeGame.gradient} p-4 text-white transition active:scale-95`}
-                    >
-                      <span className="text-5xl">{activeGame.emoji}</span>
-                      <span className="mt-2 font-display text-xl font-bold">
-                        {lang === 'no' ? 'Trykk for poeng!' : 'Tap to score!'}
-                      </span>
-                      <span className="mt-1 rounded-full bg-white/25 px-3 py-0.5 text-xs font-bold">
-                        ★ {score}
-                      </span>
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              {/* Camera/Sensor bar */}
-              <div className="mt-2.5 flex justify-center">
-                <div className="h-1.5 w-14 rounded-full bg-white/20" />
-              </div>
+        {/* Proportional 3-Screen Photo Comparison */}
+        <div className="lg:col-span-7">
+          <div className="rounded-[28px] border border-plum/15 bg-white/90 p-4 plixi-card-shadow backdrop-blur-xs sm:p-6">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <span className="font-display text-sm font-bold text-plum sm:text-base">
+                {t.sizeCompareTitle}
+              </span>
+              <span className="text-xs font-semibold text-plum/60">
+                {t.sizeCompareSub}
+              </span>
             </div>
 
-            {/* Stand shadow */}
-            <div className="mx-auto h-3 w-28 rounded-b-xl bg-plum/85" />
-            <div className="mx-auto h-2 w-44 rounded-full bg-plum/20" />
+            <div className="flex items-end gap-2.5 sm:gap-3.5">
+              {HARDWARE_MODELS.map((model) => {
+                const size = lang === 'no' ? model.sizeInches : model.sizeLabel;
+                const badge = lang === 'no' ? model.badgeNo : model.badgeEn;
+
+                return (
+                  <a
+                    key={model.id}
+                    href="#models"
+                    className={`group flex flex-col rounded-2xl bg-canvas p-2 transition hover:-translate-y-1 sm:p-2.5 ${
+                      widthClassMap[model.id]
+                    } ${
+                      model.popular
+                        ? 'border-2 border-plum bg-warm plixi-pop-shadow-sm'
+                        : 'border border-plum/15 shadow-sm hover:border-plum/40'
+                    }`}
+                  >
+                    {model.popular && (
+                      <div className="mb-1.5 inline-flex items-center justify-center gap-1 self-start rounded-full bg-sunny px-2 py-0.5 text-[10px] font-bold text-plum sm:px-2.5 sm:text-[11px]">
+                        <Star className="h-3 w-3 fill-plum" />
+                        <span>{badge}</span>
+                      </div>
+                    )}
+
+                    <div className="overflow-hidden rounded-xl bg-warm/60">
+                      <img
+                        src={model.image}
+                        alt={`${model.name} (${size})`}
+                        className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    </div>
+
+                    <div className="mt-2 px-0.5">
+                      <div className="font-display text-xs font-bold text-plum sm:text-sm">
+                        {model.name}
+                      </div>
+                      <div className="text-[11px] font-extrabold text-coral sm:text-xs">
+                        {size}
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>
